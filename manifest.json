@@ -1,0 +1,51 @@
+# POD Guide — PWA
+
+App guía de Print on Demand con soporte PWA instalable.
+
+## Estructura
+```
+pod-pwa/
+├── index.html       ← La app completa
+├── manifest.json    ← Config PWA
+├── sw.js            ← Service Worker (offline)
+└── icons/           ← Íconos para todos los dispositivos
+    ├── icon-72.png
+    ├── icon-96.png
+    ├── icon-128.png
+    ├── icon-144.png
+    ├── icon-152.png
+    ├── icon-192.png
+    ├── icon-384.png
+    └── icon-512.png
+```
+
+## Cómo publicar GRATIS en Netlify (5 minutos)
+
+1. Entrá a **https://netlify.com** y creá cuenta gratis
+2. En el dashboard hacé click en **"Add new site"**
+3. Elegí **"Deploy manually"**
+4. **Arrastrá toda la carpeta pod-pwa** al área de drop
+5. Netlify te da una URL tipo `https://nombre-random.netlify.app`
+6. ¡Listo! La PWA ya está online con HTTPS
+
+## Cómo instalar en el celular
+
+### Android (Chrome)
+- Abrí la URL en Chrome
+- Aparece banner "Agregar a pantalla de inicio"
+- O: menú ⋮ → "Instalar app"
+
+### iPhone (Safari)
+- Abrí la URL en Safari
+- Tocá el botón compartir 📤
+- Elegí "Agregar a pantalla de inicio"
+
+## Dominio personalizado (opcional)
+En Netlify podés conectar un dominio propio gratis.
+Ejemplo: `podguide.tudominio.com`
+
+## Actualizar la app
+Cuando quieras actualizar el contenido:
+1. Modificá index.html
+2. En Netlify → tu sitio → "Deploys" → arrastrá la carpeta nueva
+3. Los usuarios verán un toast "Nueva versión disponible"

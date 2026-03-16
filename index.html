@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POD Intelligence — Gemini Gratis</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00ff87">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="POD AI">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --s1: #101010;
+  --s2: #181818;
+  --s3: #202020;
+  --border: #282828;
+  --border2: #333;
+  --g: #00ff87;
+  --g2: #00cc6a;
+  --r: #ff4444;
+  --o: #ff6b35;
+  --y: #ffd700;
+  --p: #a78bfa;
+  --text: #f0f0f0;
+  --muted: #666;
+  --dim: #999;
+  --sidebar: 270px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* ── SIDEBAR ── */
+.sb{position:fixed;left:0;top:0;width:var(--sidebar);height:100vh;background:var(--s1);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:200;overflow-y:auto}
+.sb-logo{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sb-logo-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:3px;color:var(--g);line-height:1}
+.sb-logo-sub{font-size:10px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.sb-logo-badge{display:inline-block;margin-top:8px;background:rgba(0,255,135,.1);border:1px solid rgba(0,255,135,.25);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:10px;color:var(--g)}
+
+.sb-xp{padding:14px 20px;border-bottom:1px solid var(--border)}
+.sb-xp-label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:7px;display:flex;justify-content:space-between}
+.sb-xp-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.sb-xp-fill{height:100%;background:linear-gradient(90deg,var(--g),var(--o));border-radius:2px;transition:width .6s ease}
+.sb-xp-pct{font-family:'Space Mono',monospace;font-size:11px;color:var(--g);margin-top:5px}
+
+.sb-nav{flex:1;padding:10px 0 20px}
+.sb-sec{padding:10px 20px 3px;font-size:9px;color:var(--muted);letter-spacing:3px;text-transform:uppercase}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;transition:all .15s;border-left:3px solid transparent;font-size:13px;color:var(--dim)}
+.sb-item:hover{background:var(--s2);color:var(--text)}
+.sb-item.active{border-left-color:var(--g);color:var(--g);background:rgba(0,255,135,.04)}
+.sb-item.ai-item{color:var(--p)}
+.sb-item.ai-item.active{border-left-color:var(--p);color:var(--p);background:rgba(167,139,250,.04)}
+.sb-item.terror-item.active{border-left-color:var(--r);color:var(--r);background:rgba(255,68,68,.04)}
+.sb-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--g);opacity:0}
+.sb-item.active .sb-dot{opacity:1}
+.sb-icon{font-size:15px;width:18px;text-align:center}
+
+/* ── MAIN ── */
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{padding:16px 32px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--s1);position:sticky;top:0;z-index:100;gap:12px}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.page-tag{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.page-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px}
+.topbar-right{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.usd-pill{background:rgba(0,255,135,.08);border:1px solid rgba(0,255,135,.2);padding:6px 14px;border-radius:4px;font-family:'Space Mono',monospace;font-size:13px;color:var(--g)}
+
+.content{padding:32px;max-width:920px}
+
+/* ── CARDS ── */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:24px;margin-bottom:18px;transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:12px}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px}
+.badge{font-size:10px;padding:3px 9px;border-radius:3px;font-family:'Space Mono',monospace;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
+.badge-g{background:rgba(0,255,135,.12);color:var(--g);border:1px solid rgba(0,255,135,.25)}
+.badge-r{background:rgba(255,68,68,.12);color:#ff6b6b;border:1px solid rgba(255,68,68,.25)}
+.badge-o{background:rgba(255,107,53,.12);color:var(--o);border:1px solid rgba(255,107,53,.25)}
+.badge-y{background:rgba(255,215,0,.12);color:var(--y);border:1px solid rgba(255,215,0,.25)}
+.badge-p{background:rgba(167,139,250,.12);color:var(--p);border:1px solid rgba(167,139,250,.25)}
+
+/* ── AI BOX ── */
+.ai-box{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:14px;min-height:100px;position:relative}
+.ai-box.loading{border-color:rgba(0,255,135,.2)}
+.ai-result{font-size:13.5px;line-height:1.75;color:var(--dim)}
+.ai-result strong{color:var(--text)}
+.ai-result h3{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:1px;color:var(--g);margin:14px 0 6px}
+.ai-result h4{font-size:13px;font-weight:700;color:var(--text);margin:10px 0 4px}
+.ai-result ul{padding-left:18px;margin:4px 0}
+.ai-result li{margin-bottom:4px}
+.ai-result p{margin-bottom:8px}
+.ai-result .tag-block{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.ai-result .etsy-tag{background:var(--s3);border:1px solid var(--border2);padding:3px 10px;border-radius:20px;font-size:11px;font-family:'Space Mono',monospace;cursor:pointer;transition:all .15s}
+.ai-result .etsy-tag:hover{border-color:var(--g);color:var(--g)}
+.ai-result .copy-btn{background:var(--s3);border:1px solid var(--border2);color:var(--dim);padding:5px 12px;border-radius:4px;font-size:11px;font-family:'Space Mono',monospace;cursor:pointer;transition:all .15s;margin-top:8px}
+.ai-result .copy-btn:hover{border-color:var(--g);color:var(--g)}
+.ai-result .copy-btn.ok{border-color:var(--g);color:var(--g)}
+
+.ai-placeholder{color:var(--muted);font-size:13px;font-style:italic}
+
+.pulse-dots{display:inline-flex;gap:5px;align-items:center}
+.pulse-dots span{width:7px;height:7px;border-radius:50%;background:var(--g);animation:pdot 1.2s ease-in-out infinite}
+.pulse-dots span:nth-child(2){animation-delay:.2s}
+.pulse-dots span:nth-child(3){animation-delay:.4s}
+@keyframes pdot{0%,80%,100%{opacity:.25;transform:scale(.7)}40%{opacity:1;transform:scale(1)}}
+
+/* ── FORM FIELDS ── */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.field input,.field select,.field textarea{background:var(--s2);border:1px solid var(--border);color:var(--text);padding:9px 13px;border-radius:5px;font-family:'Space Mono',monospace;font-size:13px;outline:none;transition:border-color .15s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--g)}
+.field textarea{resize:vertical;min-height:80px;font-family:'DM Sans',sans-serif;font-size:13px}
+
+/* ── BUTTONS ── */
+.btn{padding:9px 18px;border-radius:5px;font-size:12px;font-family:'Space Mono',monospace;cursor:pointer;border:none;transition:all .2s;display:inline-flex;align-items:center;gap:7px;text-decoration:none;letter-spacing:.5px}
+.btn-g{background:var(--g);color:#000;font-weight:700}
+.btn-g:hover{background:var(--g2);transform:translateY(-1px)}
+.btn-p{background:var(--p);color:#000;font-weight:700}
+.btn-p:hover{background:#9370f0;transform:translateY(-1px)}
+.btn-r{background:var(--r);color:#fff;font-weight:700}
+.btn-r:hover{background:#e03333;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--dim);border:1px solid var(--border)}
+.btn-ghost:hover{border-color:var(--dim);color:var(--text)}
+.btn-sm{padding:6px 12px;font-size:11px}
+
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;align-items:flex-start;gap:14px;padding:14px;background:var(--s2);border-radius:7px;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.step:hover{border-color:var(--border2);transform:translateX(3px)}
+.step.done{border-color:rgba(0,255,135,.3);background:rgba(0,255,135,.03)}
+.step-n{width:30px;height:30px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;flex-shrink:0;transition:all .2s}
+.step.done .step-n{background:var(--g);color:#000;font-weight:700}
+.step-body{flex:1}
+.step-title{font-weight:600;font-size:14px;margin-bottom:3px}
+.step.done .step-title{color:var(--muted);text-decoration:line-through}
+.step-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.step-sub{font-size:11px;color:var(--dim);margin-top:5px;font-style:italic}
+
+/* ── GRID ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+
+/* ── TOOL CARDS ── */
+.tc{background:var(--s2);border:1px solid var(--border);border-radius:7px;padding:14px;transition:all .2s}
+.tc:hover{border-color:var(--border2)}
+.tc-icon{font-size:22px;margin-bottom:7px}
+.tc-name{font-weight:600;font-size:13px;margin-bottom:3px}
+.tc-desc{font-size:12px;color:var(--muted);line-height:1.4}
+.tc-cost{margin-top:7px;font-family:'Space Mono',monospace;font-size:11px}
+
+/* ── METRICS ── */
+.metric{background:var(--s1);border:1px solid var(--border);border-radius:8px;padding:18px;text-align:center}
+.metric-icon{font-size:22px;margin-bottom:6px}
+.metric-val{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:1px;color:var(--g)}
+.metric-label{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* ── CALC ── */
+.calc-result{background:linear-gradient(135deg,rgba(0,255,135,.07),rgba(0,255,135,.02));border:1px solid rgba(0,255,135,.2);border-radius:8px;padding:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.cr-metric{text-align:center}
+.cr-label{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px}
+.cr-val{font-family:'Bebas Neue',sans-serif;font-size:34px;color:var(--g)}
+.cr-sub{font-size:10px;color:var(--muted)}
+
+/* ── TRACKER ── */
+.tracker-table{width:100%;border-collapse:collapse;margin-top:14px}
+.tracker-table th{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+.tracker-table td{padding:10px 12px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.tracker-table tr:last-child td{border-bottom:none}
+.tracker-table tr:hover td{background:var(--s2)}
+.status-pill{padding:2px 9px;border-radius:20px;font-size:10px;font-family:'Space Mono',monospace}
+.status-active{background:rgba(0,255,135,.12);color:var(--g);border:1px solid rgba(0,255,135,.2)}
+.status-test{background:rgba(255,215,0,.12);color:var(--y);border:1px solid rgba(255,215,0,.2)}
+.status-paused{background:rgba(102,102,102,.12);color:var(--muted);border:1px solid var(--border)}
+.del-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;border-radius:3px;transition:color .15s}
+.del-btn:hover{color:var(--r)}
+
+/* ── CHAT ── */
+.chat-messages{display:flex;flex-direction:column;gap:12px;max-height:420px;overflow-y:auto;padding:4px 0;margin-bottom:14px}
+.chat-msg{display:flex;gap:10px;align-items:flex-start}
+.chat-msg.user{flex-direction:row-reverse}
+.chat-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.ai-avatar{background:rgba(0,255,135,.15);border:1px solid rgba(0,255,135,.25)}
+.user-avatar{background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.25)}
+.chat-bubble{max-width:78%;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.6}
+.ai-bubble{background:var(--s2);border:1px solid var(--border);border-top-left-radius:3px}
+.user-bubble{background:rgba(167,139,250,.12);border:1px solid rgba(167,139,250,.2);border-top-right-radius:3px;color:var(--text)}
+.chat-input-row{display:flex;gap:8px}
+.chat-input{flex:1;background:var(--s2);border:1px solid var(--border);color:var(--text);padding:10px 14px;border-radius:6px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;transition:border-color .15s}
+.chat-input:focus{border-color:var(--p)}
+
+/* ── CALENDAR ── */
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:14px}
+.cal-day{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:10px;min-height:90px}
+.cal-day-name{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px}
+.cal-post{background:var(--s3);border-radius:4px;padding:4px 7px;font-size:11px;margin-bottom:4px;line-height:1.3;cursor:pointer;transition:background .15s}
+.cal-post:hover{background:var(--border2)}
+.cal-post.terror{border-left:2px solid var(--r)}
+.cal-post.motiv{border-left:2px solid var(--p)}
+.cal-post.etsy{border-left:2px solid var(--y)}
+
+/* ── INFO BOX ── */
+.info{background:rgba(255,215,0,.05);border:1px solid rgba(255,215,0,.18);border-radius:6px;padding:14px;font-size:13px;color:#ccc;line-height:1.6;margin-top:14px}
+.info strong{color:var(--y)}
+.info-g{background:rgba(0,255,135,.05);border-color:rgba(0,255,135,.18)}
+.info-g strong{color:var(--g)}
+.info-r{background:rgba(255,68,68,.05);border-color:rgba(255,68,68,.18)}
+.info-r strong{color:#ff6b6b}
+
+/* ── HERO ── */
+.hero{border:1px solid var(--border);border-radius:10px;padding:32px;margin-bottom:20px;position:relative;overflow:hidden}
+.hero-bg-char{position:absolute;right:-10px;top:-30px;font-family:'Bebas Neue',sans-serif;font-size:180px;opacity:.03;pointer-events:none;line-height:1}
+.hero-tag{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:2px;line-height:1;margin-bottom:10px}
+.hero-desc{font-size:14px;color:var(--muted);max-width:480px;line-height:1.6}
+.hero-stats{display:flex;gap:28px;margin-top:20px}
+.hs-val{font-family:'Bebas Neue',sans-serif;font-size:28px}
+.hs-label{font-size:11px;color:var(--muted)}
+
+/* ── SEPARATOR ── */
+.sep{height:1px;background:var(--border);margin:20px 0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:2px;margin-bottom:18px;border-bottom:1px solid var(--border);padding-bottom:0}
+.tab{padding:9px 18px;font-size:12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;transition:all .15s;margin-bottom:-1px}
+.tab:hover{color:var(--text)}
+.tab.active{color:var(--g);border-bottom-color:var(--g)}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── PAGES ── */
+.page{display:none}
+.page.active{display:block}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--s1);border:1px solid var(--g);border-radius:6px;padding:10px 20px;font-size:13px;color:var(--g);font-family:'Space Mono',monospace;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.show{opacity:1}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .sb{transform:translateX(-100%)}
+  .main{margin-left:0}
+  .content{padding:16px}
+  .field-row,.grid2,.grid3,.grid4,.calc-result,.hero-stats{grid-template-columns:1fr}
+  .cal-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-title">POD INTELLIGENCE</div>
+    <div class="sb-logo-sub">Tu negocio en USD 🇦🇷</div>
+    <div class="sb-logo-badge">✦ GEMINI · GRATIS</div>
+    <div style="margin-top:10px">
+      <div style="font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:5px">API KEY GEMINI</div>
+      <div style="display:flex;gap:5px">
+        <input id="geminiKeyInput" type="password" placeholder="AIza..." style="flex:1;background:var(--s2);border:1px solid var(--border);color:var(--text);padding:5px 8px;border-radius:4px;font-family:'Space Mono',monospace;font-size:10px;outline:none;min-width:0" oninput="saveKey()">
+        <button onclick="testKey()" style="background:var(--s2);border:1px solid var(--border);color:var(--muted);padding:5px 7px;border-radius:4px;cursor:pointer;font-size:11px" title="Probar key">✓</button>
+      </div>
+      <div id="apiStatus" style="margin-top:5px;font-size:10px;color:var(--muted);font-family:'Space Mono',monospace">⚪ Sin API Key — <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--g);text-decoration:none">Obtener gratis →</a></div>
+    </div>
+  </div>
+  <div class="sb-xp">
+    <div class="sb-xp-label"><span>Progreso</span><span id="xpPct">0%</span></div>
+    <div class="sb-xp-bar"><div class="sb-xp-fill" id="xpFill" style="width:0%"></div></div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-sec">Inicio</div>
+    <div class="sb-item active" onclick="go('home')"><span class="sb-icon">🏠</span>Dashboard<span class="sb-dot"></span></div>
+
+    <div class="sb-sec">🤖 IA Tools</div>
+    <div class="sb-item ai-item" onclick="go('asistente')"><span class="sb-icon">🧠</span>Asistente Estratégico<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('listing')"><span class="sb-icon">🛒</span>Generador Etsy Listing<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('copies')"><span class="sb-icon">✍️</span>Copies para Redes<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('frases')"><span class="sb-icon">💬</span>Generador de Frases<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('nombre')"><span class="sb-icon">🏪</span>Nombre de Tienda<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('calendario')"><span class="sb-icon">📅</span>Calendario de Contenido<span class="sb-dot"></span></div>
+
+    <div class="sb-sec">💀 Nicho Terror</div>
+    <div class="sb-item terror-item" onclick="go('terror')"><span class="sb-icon">🎃</span>Terror — Overview<span class="sb-dot"></span></div>
+    <div class="sb-item terror-item" onclick="go('terror-sub')"><span class="sb-icon">🕷️</span>Sub-nichos<span class="sb-dot"></span></div>
+    <div class="sb-item terror-item" onclick="go('terror-redes')"><span class="sb-icon">📱</span>Tus 230K<span class="sb-dot"></span></div>
+
+    <div class="sb-sec">💪 Nicho Motivación</div>
+    <div class="sb-item" onclick="go('motiv')"><span class="sb-icon">🌟</span>Motivación — Overview<span class="sb-dot"></span></div>
+
+    <div class="sb-sec">⚡ SISTEMA INTEGRAL</div>
+    <div class="sb-item ai-item" onclick="go('arte')"><span class="sb-icon">🎨</span>M1 · Arte IA (Prompts)<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('tendencias')"><span class="sb-icon">📈</span>M2 · Analista Tendencias<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('storytelling')"><span class="sb-icon">🎭</span>M3 · Storytelling 230K<span class="sb-dot"></span></div>
+    <div class="sb-item ai-item" onclick="go('margenes')"><span class="sb-icon">🧮</span>M4 · Márgenes Argentina<span class="sb-dot"></span></div>
+
+    <div class="sb-sec">📊 Negocio</div>
+    <div class="sb-item" onclick="go('tracker')"><span class="sb-icon">📦</span>Tracker de Productos<span class="sb-dot"></span></div>
+    <div class="sb-item" onclick="go('calc')"><span class="sb-icon">💰</span>Calculadora USD<span class="sb-dot"></span></div>
+    <div class="sb-item" onclick="go('checklist')"><span class="sb-icon">✅</span>Checklist Lanzamiento<span class="sb-dot"></span></div>
+    <div class="sb-item" onclick="go('setup')"><span class="sb-icon">⚙️</span>Setup Cuentas<span class="sb-dot"></span></div>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div>
+        <div class="page-tag" id="pageTag">INICIO</div>
+        <div class="page-name" id="pageName">DASHBOARD</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="usd-pill" id="earningsBadge">$800–$2.000 USD/mes</div>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ═══ HOME ═══ -->
+    <div class="page active" id="page-home">
+      <div class="hero" style="background:linear-gradient(135deg,#0c1a10 0%,#080808 60%,#120810 100%)">
+        <div class="hero-bg-char">$</div>
+        <div class="hero-tag" style="color:var(--g)">🇦🇷 Print on Demand · Inteligencia Artificial</div>
+        <div class="hero-title">TU NEGOCIO<br><span style="color:var(--g)">EN USD</span></div>
+        <div class="hero-desc">App inteligente con IA integrada para construir tu negocio de Print on Demand desde Argentina. Generadores, estrategia, tracker y más.</div>
+        <div class="hero-stats">
+          <div><div class="hs-val" style="color:var(--g)">$0</div><div class="hs-label">Inversión inicial</div></div>
+          <div><div class="hs-val" style="color:var(--o)">230K</div><div class="hs-label">Seguidores terror</div></div>
+          <div><div class="hs-val" style="color:var(--p)">2-3hs</div><div class="hs-label">Por semana</div></div>
+          <div><div class="hs-val" style="color:var(--y)">180+</div><div class="hs-label">Países Printful</div></div>
+        </div>
+      </div>
+
+      <div class="grid4" style="margin-bottom:18px">
+        <div class="metric"><div class="metric-icon">🧠</div><div class="metric-val" style="font-size:22px;color:var(--p)">IA</div><div class="metric-label">Asistente estratégico</div></div>
+        <div class="metric"><div class="metric-icon">🛒</div><div class="metric-val" style="font-size:22px;color:var(--y)">SEO</div><div class="metric-label">Listings Etsy optimizados</div></div>
+        <div class="metric"><div class="metric-icon">📅</div><div class="metric-val" style="font-size:22px;color:var(--g)">AUTO</div><div class="metric-label">Calendario de contenido</div></div>
+        <div class="metric"><div class="metric-icon">📊</div><div class="metric-val" style="font-size:22px;color:var(--o)">USD</div><div class="metric-label">Tracker de ventas</div></div>
+      </div>
+
+      <div class="card" style="border-color:rgba(0,255,135,.3);background:linear-gradient(135deg,rgba(0,255,135,.05),transparent)">
+        <div class="card-head"><div class="card-title">⚡ SETUP GEMINI — 2 MINUTOS</div><span class="badge badge-g">100% GRATIS</span></div>
+        <div class="steps">
+          <div class="step" style="cursor:default">
+            <div class="step-n" style="background:rgba(0,255,135,.2);color:var(--g)">1</div>
+            <div class="step-body">
+              <div class="step-title">Obtené tu API Key gratis</div>
+              <div class="step-desc">Entrá a <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--g)">aistudio.google.com/apikey</a> → "Create API Key" → copiá la key. Sin tarjeta de crédito. 1.500 requests/día gratis.</div>
+            </div>
+          </div>
+          <div class="step" style="cursor:default">
+            <div class="step-n" style="background:rgba(0,255,135,.2);color:var(--g)">2</div>
+            <div class="step-body">
+              <div class="step-title">Pegá la key en el panel izquierdo</div>
+              <div class="step-desc">Arriba a la izquierda, donde dice "API KEY GEMINI". La key empieza con "AIza...". Se guarda automáticamente en tu navegador.</div>
+            </div>
+          </div>
+          <div class="step" style="cursor:default">
+            <div class="step-n" style="background:rgba(0,255,135,.2);color:var(--g)">3</div>
+            <div class="step-body">
+              <div class="step-title">Hacé click en ✓ para probarla</div>
+              <div class="step-desc">El botón ✓ al lado del campo verifica que funcione. Si sale "🟢 API Key activa", ya podés usar todos los generadores.</div>
+            </div>
+          </div>
+        </div>
+        <div class="info info-g" style="margin-top:14px"><strong>💡 Límites gratuitos de Gemini 2.0 Flash:</strong> 1.500 requests/día · 15 requests/minuto · Sin costo · Sin tarjeta. Para el uso normal de esta app alcanza de sobra.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">¿POR DÓNDE EMPEZAR?</div><span class="badge badge-g">RECOMENDADO</span></div>
+        <div class="steps">
+          <div class="step" onclick="go('asistente')">
+            <div class="step-n" style="background:rgba(167,139,250,.2);color:var(--p)">🧠</div>
+            <div class="step-body"><div class="step-title">1. Hablá con el Asistente Estratégico</div><div class="step-desc">Contale tu situación y te da un plan personalizado para tu caso.</div></div>
+          </div>
+          <div class="step" onclick="go('nombre')">
+            <div class="step-n" style="background:rgba(255,215,0,.2);color:var(--y)">🏪</div>
+            <div class="step-body"><div class="step-title">2. Generá el nombre de tu tienda Etsy</div><div class="step-desc">IA te sugiere nombres únicos y slogans para cada nicho.</div></div>
+          </div>
+          <div class="step" onclick="go('frases')">
+            <div class="step-n" style="background:rgba(0,255,135,.2);color:var(--g)">💬</div>
+            <div class="step-body"><div class="step-title">3. Generá frases para tus diseños</div><div class="step-desc">Frases originales para terror, motivación y más. Copiás y diseñás en Canva.</div></div>
+          </div>
+          <div class="step" onclick="go('listing')">
+            <div class="step-n" style="background:rgba(255,107,53,.2);color:var(--o)">🛒</div>
+            <div class="step-body"><div class="step-title">4. Generá el listing completo para Etsy</div><div class="step-desc">Título SEO + descripción + 13 tags optimizados en inglés listos para copiar.</div></div>
+          </div>
+          <div class="step" onclick="go('copies')">
+            <div class="step-n" style="background:rgba(167,139,250,.2);color:var(--p)">✍️</div>
+            <div class="step-body"><div class="step-title">5. Creá copies para tus redes</div><div class="step-desc">Posts para Facebook, TikTok e Instagram adaptados a cada plataforma.</div></div>
+          </div>
+          <div class="step" onclick="go('calendario')">
+            <div class="step-n" style="background:rgba(0,255,135,.2);color:var(--g)">📅</div>
+            <div class="step-body"><div class="step-title">6. Generá tu calendario de contenido</div><div class="step-desc">Plan semanal con IA para todas tus redes. Un click y tenés la semana organizada.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ ASISTENTE ═══ -->
+    <div class="page" id="page-asistente">
+      <div class="card" style="border-color:rgba(167,139,250,.2)">
+        <div class="card-head"><div class="card-title">ASISTENTE ESTRATÉGICO</div><span class="badge badge-p">IA · PERSONALIZADO</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Tu consultor de POD con IA. Conoce tu situación completa: 230K terror, TikToks, páginas de recetas y fútbol. Preguntale lo que quieras.</p>
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg">
+            <div class="chat-avatar ai-avatar">🧠</div>
+            <div class="chat-bubble ai-bubble">¡Hola! Soy tu asistente de POD. Conozco tu situación: tenés una página de terror con <strong>230K seguidores</strong>, TikToks con 8K y 12K, páginas de fútbol (13K) y recetas (26K), todo desde Argentina. Tu objetivo es monetizar con Print on Demand en Etsy usando Printful y cobrar en USD con Payoneer.<br><br>¿Qué querés saber o resolver hoy?</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ej: ¿Qué producto lanzaría primero con mi audiencia de terror?" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}">
+          <button class="btn btn-p" onclick="sendChat()">Enviar →</button>
+        </div>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="quickChat('¿Qué producto lanzaría primero con mis 230K de terror?')">Primera venta</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickChat('¿Cómo manejo dos tiendas Etsy al mismo tiempo?')">Dos tiendas</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickChat('Dame una estrategia para los primeros 30 días')">Plan 30 días</button>
+          <button class="btn btn-ghost btn-sm" onclick="quickChat('¿Cuándo conviene poner pauta paga?')">Ads</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ LISTING ═══ -->
+    <div class="page" id="page-listing">
+      <div class="card" style="border-color:rgba(255,215,0,.2)">
+        <div class="card-head"><div class="card-title">GENERADOR ETSY LISTING</div><span class="badge badge-y">SEO · IA</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Generá un listing completo con título, descripción y 13 tags optimizados para el algoritmo de Etsy. Listo para copiar y pegar.</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Tipo de producto</label>
+            <select id="listingProducto">
+              <option value="t-shirt">Remera (T-shirt)</option>
+              <option value="mug">Taza (Mug)</option>
+              <option value="poster">Poster / Print</option>
+              <option value="hoodie">Sudadera (Hoodie)</option>
+              <option value="tote bag">Tote Bag</option>
+              <option value="phone case">Funda de celular</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Nicho</label>
+            <select id="listingNicho">
+              <option value="horror / terror fans">Terror / Horror</option>
+              <option value="true crime enthusiasts">True Crime</option>
+              <option value="gothic aesthetic lovers">Gótico</option>
+              <option value="Halloween lovers">Halloween</option>
+              <option value="Latina women living in the USA">Latinas en EEUU</option>
+              <option value="entrepreneurial moms">Mamás emprendedoras</option>
+              <option value="fitness and gym lovers">Fitness & Gym</option>
+              <option value="nurses and healthcare workers">Enfermeras</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label>Frase o concepto del diseño</label>
+          <input id="listingFrase" placeholder='Ej: "Living my best haunted life" o "Spooky season forever"'>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Idioma principal</label>
+            <select id="listingIdioma">
+              <option value="English">Inglés (recomendado)</option>
+              <option value="Spanish">Español</option>
+              <option value="English and Spanish">Bilingüe</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Precio sugerido (USD)</label>
+            <input id="listingPrecio" type="number" value="26" min="5">
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="genListing()" style="margin-bottom:4px">🛒 Generar listing completo</button>
+        <div class="ai-box" id="listingOutput"><div class="ai-placeholder">El listing aparecerá acá. Incluye título SEO, descripción y 13 tags listos para Etsy.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ COPIES ═══ -->
+    <div class="page" id="page-copies">
+      <div class="card" style="border-color:rgba(167,139,250,.2)">
+        <div class="card-head"><div class="card-title">COPIES PARA REDES</div><span class="badge badge-p">IA · MULTI-PLATAFORMA</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Generá posts adaptados para cada red social. Un producto, tres formatos distintos.</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Producto a promocionar</label>
+            <input id="copyProducto" placeholder='Ej: Remera "Living my best haunted life"'>
+          </div>
+          <div class="field">
+            <label>Red social</label>
+            <select id="copyRed">
+              <option value="Facebook (página con 230K seguidores de terror)">Facebook — Terror 230K</option>
+              <option value="TikTok (cuenta de terror, videos cortos)">TikTok — Terror</option>
+              <option value="Instagram (reels y feed)">Instagram</option>
+              <option value="Facebook (página de recetas con 26K seguidores)">Facebook — Recetas 26K</option>
+              <option value="Pinterest">Pinterest</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Objetivo del post</label>
+            <select id="copyObjetivo">
+              <option value="generar ventas directas con link a Etsy">Venta directa</option>
+              <option value="generar tráfico a la tienda Etsy">Tráfico a Etsy</option>
+              <option value="engagement y viralidad">Engagement / Viral</option>
+              <option value="presentar la tienda por primera vez a la audiencia">Lanzamiento tienda</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Tono</label>
+            <select id="copyTono">
+              <option value="oscuro y misterioso, fan del terror">Oscuro / Terror</option>
+              <option value="cercano y auténtico">Cercano</option>
+              <option value="urgente y tentador">Urgente</option>
+              <option value="humorístico y sarcástico">Humor negro</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-p" onclick="genCopies()">✍️ Generar copies</button>
+        <div class="ai-box" id="copiesOutput"><div class="ai-placeholder">Los copies aparecerán acá, adaptados a cada plataforma con CTAs específicos.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ FRASES ═══ -->
+    <div class="page" id="page-frases">
+      <div class="card" style="border-color:rgba(0,255,135,.2)">
+        <div class="card-head"><div class="card-title">GENERADOR DE FRASES</div><span class="badge badge-g">IA · DISEÑOS</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Frases originales para estampar en tus productos. Copiás y diseñás en Canva.</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Nicho</label>
+            <select id="fraseNicho">
+              <option value="terror, horror movies, spooky aesthetic, Halloween lovers">💀 Terror / Horror</option>
+              <option value="true crime podcast fans and murder mystery lovers">🔍 True Crime</option>
+              <option value="gothic aesthetic, dark romance, witchy vibes">🌹 Gótico</option>
+              <option value="humor negro y terror cotidiano">😂 Humor negro</option>
+              <option value="terror latinoamericano, leyendas, La Llorona, duendes">🧛 Terror Latino</option>
+              <option value="Latina women living in the USA who miss their culture">👩‍💼 Latinas EEUU</option>
+              <option value="entrepreneurial moms balancing family and business">👩‍🍼 Mamás emprendedoras</option>
+              <option value="fitness, gym motivation, strong women">🏋️ Fitness</option>
+              <option value="nurses and healthcare heroes">👩‍⚕️ Enfermeras</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Idioma</label>
+            <select id="fraseIdioma">
+              <option value="English">Inglés</option>
+              <option value="Spanish">Español</option>
+              <option value="English and Spanish mixed">Bilingüe</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Cantidad</label>
+            <select id="fraseCantidad">
+              <option value="12">12 frases</option>
+              <option value="20">20 frases</option>
+              <option value="30">30 frases</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estilo</label>
+            <select id="fraseEstilo">
+              <option value="short and punchy, max 6 words">Cortas (max 6 palabras)</option>
+              <option value="medium length with personality, max 10 words">Medianas (max 10 palabras)</option>
+              <option value="mix of short and medium">Mix</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="genFrases()">💬 Generar frases</button>
+        <div class="ai-box" id="frasesOutput"><div class="ai-placeholder">Las frases aparecerán acá. Hacé click en cada una para copiarla.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ NOMBRE ═══ -->
+    <div class="page" id="page-nombre">
+      <div class="card" style="border-color:rgba(255,215,0,.2)">
+        <div class="card-head"><div class="card-title">NOMBRE DE TIENDA ETSY</div><span class="badge badge-y">IA · BRANDING</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Generá nombres únicos, memorables y disponibles para tu tienda Etsy junto con slogans.</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Nicho principal</label>
+            <select id="nombreNicho">
+              <option value="horror, terror, gothic, Halloween, spooky">💀 Terror / Horror</option>
+              <option value="motivational, empowerment, Latina, fitness, positivity">💪 Motivación</option>
+              <option value="both horror and motivation, dark humor, unique">🔀 Ambos nichos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estilo del nombre</label>
+            <select id="nombreEstilo">
+              <option value="mysterious and dark sounding">Oscuro y misterioso</option>
+              <option value="strong and empowering">Fuerte y empoderador</option>
+              <option value="fun and memorable">Divertido y memorable</option>
+              <option value="simple and brandable">Simple y brandeable</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:14px">
+          <label>Palabras clave a incluir (opcional)</label>
+          <input id="nombreKeywords" placeholder='Ej: "dark", "ghost", "spooky", o dejá vacío para ideas libres'>
+        </div>
+        <button class="btn btn-g" style="background:var(--y);color:#000" onclick="genNombre()">🏪 Generar nombres y slogans</button>
+        <div class="ai-box" id="nombreOutput"><div class="ai-placeholder">Aparecerán 8 opciones de nombre con slogan, explicación y disponibilidad estimada.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ CALENDARIO ═══ -->
+    <div class="page" id="page-calendario">
+      <div class="card" style="border-color:rgba(0,255,135,.2)">
+        <div class="card-head"><div class="card-title">CALENDARIO DE CONTENIDO</div><span class="badge badge-g">IA · SEMANAL</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Generá un plan de contenido semanal para todas tus redes con IA. Adaptado a tu audiencia real.</p>
+        <div class="field-row">
+          <div class="field">
+            <label>Semana del</label>
+            <input type="date" id="calFecha">
+          </div>
+          <div class="field">
+            <label>Nicho prioritario</label>
+            <select id="calNicho">
+              <option value="terror con audiencia de 230K en Facebook y 20K en TikTok">💀 Terror (230K FB)</option>
+              <option value="motivación con audiencia nueva">💪 Motivación</option>
+              <option value="ambos nichos, terror y motivación">🔀 Ambos</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Frecuencia de posts</label>
+            <select id="calFrecuencia">
+              <option value="1 post por plataforma por día">1 por día por plataforma</option>
+              <option value="5 posts por semana por plataforma">5 por semana</option>
+              <option value="3 posts por semana por plataforma">3 por semana</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Plataformas</label>
+            <select id="calPlataformas">
+              <option value="Facebook, TikTok, Instagram y Pinterest">Todas (FB+TT+IG+Pinterest)</option>
+              <option value="Facebook y TikTok">Solo FB + TikTok</option>
+              <option value="TikTok e Instagram">Solo TikTok + IG</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="genCalendario()">📅 Generar calendario semanal</button>
+        <div class="ai-box" id="calendarioOutput"><div class="ai-placeholder">El calendario aparecerá acá con posts detallados para cada día y plataforma.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ TERROR ═══ -->
+    <div class="page" id="page-terror">
+      <div class="hero" style="background:linear-gradient(135deg,#180808 0%,#080808 60%,#0f0818 100%)">
+        <div class="hero-bg-char" style="color:#ff4444">💀</div>
+        <div class="hero-tag" style="color:var(--r)">💀 Tu activo más poderoso</div>
+        <div class="hero-title">NICHO <span style="color:var(--r)">TERROR</span></div>
+        <div class="hero-desc">230K seguidores hispanohablantes de 30-45 años. Audiencia tribal con poder adquisitivo que paga por identificarse con su pasión.</div>
+        <div class="hero-stats">
+          <div><div class="hs-val" style="color:var(--r)">230K</div><div class="hs-label">Facebook</div></div>
+          <div><div class="hs-val" style="color:var(--r)">20K</div><div class="hs-label">TikTok total</div></div>
+          <div><div class="hs-val" style="color:var(--r)">8K</div><div class="hs-label">YouTube</div></div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(255,68,68,.2)">
+        <div class="card-head"><div class="card-title">PRODUCTOS ESTRELLA</div><span class="badge badge-r">TOP SELLERS</span></div>
+        <div class="grid3">
+          <div class="tc" style="border-color:rgba(255,68,68,.3)"><div class="tc-icon">👕</div><div class="tc-name">Remeras</div><div class="tc-desc">Frases de horror + estética gótica. Precio $25-$30</div><div class="tc-cost" style="color:var(--r)">~$13 ganancia</div></div>
+          <div class="tc" style="border-color:rgba(255,68,68,.3)"><div class="tc-icon">☕</div><div class="tc-name">Tazas</div><div class="tc-desc">Humor negro + terror. Regalo perfecto</div><div class="tc-cost" style="color:var(--r)">~$9 ganancia</div></div>
+          <div class="tc" style="border-color:rgba(255,68,68,.3)"><div class="tc-icon">🖼️</div><div class="tc-name">Posters retro</div><div class="tc-desc">Estilo afiche clásico de terror. Muy buscado</div><div class="tc-cost" style="color:var(--r)">~$13 ganancia</div></div>
+          <div class="tc"><div class="tc-icon">🛋️</div><div class="tc-name">Almohadas</div><div class="tc-desc">Caras de terror. Viral en redes</div><div class="tc-cost" style="color:var(--r)">~$15 ganancia</div></div>
+          <div class="tc"><div class="tc-icon">🎒</div><div class="tc-name">Tote Bag</div><div class="tc-desc">Estética gótica. Nicho mujeres 25-40</div><div class="tc-cost" style="color:var(--r)">~$10 ganancia</div></div>
+          <div class="tc"><div class="tc-icon">📱</div><div class="tc-name">Funda celular</div><div class="tc-desc">Ticket bajo, volumen alto</div><div class="tc-cost" style="color:var(--r)">~$7 ganancia</div></div>
+        </div>
+        <div class="info info-r"><strong>⚠️ Copyright:</strong> No uses logos ni imágenes de películas (Freddy, Jason). Sí podés usar frases genéricas, estética gótica, calaveras y referencias culturales.</div>
+      </div>
+    </div>
+
+    <!-- ═══ TERROR SUB ═══ -->
+    <div class="page" id="page-terror-sub">
+      <div class="card" style="border-color:rgba(255,68,68,.2)">
+        <div class="card-head"><div class="card-title">SUB-NICHOS DE TERROR</div><span class="badge badge-r">ESPECIFICIDAD</span></div>
+        <div class="grid2">
+          <div class="tc" style="border-color:rgba(255,68,68,.4)"><div class="tc-icon">🎬</div><div class="tc-name">Horror clásico 80s/90s</div><div class="tc-desc">Referencias culturales sin copyright. Altísima demanda.</div><div class="tc-cost" style="color:var(--r)">🔥🔥🔥</div></div>
+          <div class="tc" style="border-color:rgba(255,68,68,.4)"><div class="tc-icon">🔍</div><div class="tc-name">True Crime</div><div class="tc-desc">Enorme en mujeres 30-45. "Escucho true crime mientras cocino"</div><div class="tc-cost" style="color:var(--r)">🔥🔥🔥</div></div>
+          <div class="tc" style="border-color:rgba(255,68,68,.3)"><div class="tc-icon">🌹</div><div class="tc-name">Gótico</div><div class="tc-desc">Calaveras, rosas negras, luna llena. Muy visual.</div><div class="tc-cost" style="color:var(--r)">🔥🔥</div></div>
+          <div class="tc" style="border-color:rgba(255,68,68,.3)"><div class="tc-icon">😂</div><div class="tc-name">Humor negro</div><div class="tc-desc">"Soy un monstruo antes del café". Viral.</div><div class="tc-cost" style="color:var(--r)">🔥🔥</div></div>
+          <div class="tc"><div class="tc-icon">🧛</div><div class="tc-name">Terror Latino</div><div class="tc-desc">La Llorona, el Coco, duendes. Nicho único, poca competencia.</div><div class="tc-cost" style="color:var(--y)">⭐ Libre</div></div>
+          <div class="tc"><div class="tc-icon">📚</div><div class="tc-name">Bookish Horror</div><div class="tc-desc">Lectores de terror. Comunidad activa que compra mucho.</div><div class="tc-cost" style="color:var(--g)">✅ Bueno</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TERROR REDES ═══ -->
+    <div class="page" id="page-terror-redes">
+      <div class="card" style="border-color:rgba(255,68,68,.2)">
+        <div class="card-head"><div class="card-title">TUS 230K — ESTRATEGIA</div><span class="badge badge-r">AUDIENCIA PROPIA</span></div>
+        <div class="steps">
+          <div class="step" style="border-color:rgba(255,68,68,.2)"><div class="step-n" style="background:rgba(255,68,68,.15);color:var(--r)">FB</div><div class="step-body"><div class="step-title">Facebook 230K — Post de lanzamiento</div><div class="step-desc">Presentás tu tienda Etsy con el producto más impactante. Texto gancho: <em style="color:#ff9999">"Después de tanto pedido, finalmente abrí la tienda 🖤"</em>. Con 230K y 3% de alcance = 7.000 personas el día 1.</div></div></div>
+          <div class="step" style="border-color:rgba(255,68,68,.2)"><div class="step-n" style="background:rgba(255,68,68,.15);color:var(--r)">TT</div><div class="step-body"><div class="step-title">TikTok 12K + 8K — Videos de producto</div><div class="step-desc">15-30 segundos con música de terror. Mostrás el producto + frase. El algoritmo puede explotar un video aunque tengas pocos seguidores.</div></div></div>
+          <div class="step" style="border-color:rgba(255,68,68,.2)"><div class="step-n" style="background:rgba(255,68,68,.15);color:var(--r)">YT</div><div class="step-body"><div class="step-title">YouTube 8K — Link en descripción</div><div class="step-desc">Cada video de acá en adelante lleva el link a tu Etsy. Tráfico pasivo continuo sin hacer nada extra.</div></div></div>
+          <div class="step" style="border-color:rgba(255,68,68,.2)"><div class="step-n" style="background:rgba(255,68,68,.15);color:var(--r)">📌</div><div class="step-body"><div class="step-title">Pinterest — El más subestimado</div><div class="step-desc">Terror gótico funciona increíble en Pinterest. Un pin viral puede traerte ventas durante meses.</div></div></div>
+        </div>
+        <div class="info info-r"><strong>🔑 Regla 80/20:</strong> El 80% del contenido sigue siendo terror puro como siempre. Solo el 20% es promoción. Así mantenés la confianza de tu audiencia.</div>
+      </div>
+    </div>
+
+    <!-- ═══ MOTIVACION ═══ -->
+    <div class="page" id="page-motiv">
+      <div class="hero" style="background:linear-gradient(135deg,#0a0818 0%,#080808 60%,#080e18 100%)">
+        <div class="hero-bg-char" style="color:var(--p)">★</div>
+        <div class="hero-tag" style="color:var(--p)">💪 Segundo negocio en paralelo</div>
+        <div class="hero-title">NICHO <span style="color:var(--p)">MOTIVACIÓN</span></div>
+        <div class="hero-desc">Construís audiencia nueva desde cero. Mercado global en inglés. Mujeres 25-45 con alto poder adquisitivo que son las que más compran en Etsy.</div>
+        <div class="hero-stats">
+          <div><div class="hs-val" style="color:var(--p)">MES 2</div><div class="hs-label">Cuándo lanzarlo</div></div>
+          <div><div class="hs-val" style="color:var(--p)">EN USD</div><div class="hs-label">Mercado inglés</div></div>
+          <div><div class="hs-val" style="color:var(--p)">2DA</div><div class="hs-label">Tienda Etsy</div></div>
+        </div>
+      </div>
+      <div class="card" style="border-color:rgba(167,139,250,.2)">
+        <div class="card-head"><div class="card-title">SUB-NICHOS QUE MÁS VENDEN</div><span class="badge badge-p">TOP</span></div>
+        <div class="grid2">
+          <div class="tc" style="border-color:rgba(167,139,250,.4)"><div class="tc-icon">👩‍💼</div><div class="tc-name">Latinas en EEUU</div><div class="tc-desc">60M de personas con poder adquisitivo que extrañan su cultura</div><div class="tc-cost" style="color:var(--p)">🔥🔥🔥</div></div>
+          <div class="tc" style="border-color:rgba(167,139,250,.4)"><div class="tc-icon">👩‍🍼</div><div class="tc-name">Mamás emprendedoras</div><div class="tc-desc">Alta identificación con frases. Compran mucho en Etsy.</div><div class="tc-cost" style="color:var(--p)">🔥🔥🔥</div></div>
+          <div class="tc"><div class="tc-icon">🏋️</div><div class="tc-name">Fitness</div><div class="tc-desc">Nicho enorme. Remeras y tazas constantemente.</div><div class="tc-cost" style="color:var(--g)">🔥🔥</div></div>
+          <div class="tc"><div class="tc-icon">💼</div><div class="tc-name">Emprendedores</div><div class="tc-desc">Frases de mentalidad y negocios. Buenas conversiones.</div><div class="tc-cost" style="color:var(--g)">🔥🔥</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ TRACKER ═══ -->
+    <div class="page" id="page-tracker">
+      <div class="card">
+        <div class="card-head"><div class="card-title">TRACKER DE PRODUCTOS</div><span class="badge badge-g">TUS VENTAS</span></div>
+        <div class="grid4" style="margin-bottom:18px">
+          <div class="metric"><div class="metric-icon">📦</div><div class="metric-val" id="trk-total">0</div><div class="metric-label">Productos</div></div>
+          <div class="metric"><div class="metric-icon">💰</div><div class="metric-val" id="trk-ventas">0</div><div class="metric-label">Ventas totales</div></div>
+          <div class="metric"><div class="metric-icon">💵</div><div class="metric-val" id="trk-usd">$0</div><div class="metric-label">USD ganados</div></div>
+          <div class="metric"><div class="metric-icon">⭐</div><div class="metric-val" id="trk-top">—</div><div class="metric-label">Top producto</div></div>
+        </div>
+
+        <div class="card-head" style="margin-bottom:12px"><div class="card-title" style="font-size:16px">AGREGAR PRODUCTO</div></div>
+        <div class="field-row">
+          <div class="field"><label>Nombre del producto</label><input id="trkNombre" placeholder='Ej: Remera "Living my best haunted life"'></div>
+          <div class="field"><label>Nicho</label>
+            <select id="trkNicho">
+              <option value="Terror">💀 Terror</option>
+              <option value="Motivación">💪 Motivación</option>
+              <option value="True Crime">🔍 True Crime</option>
+              <option value="Gótico">🌹 Gótico</option>
+              <option value="Latinas">👩‍💼 Latinas</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Tipo</label>
+            <select id="trkTipo">
+              <option>Remera</option><option>Taza</option><option>Poster</option>
+              <option>Hoodie</option><option>Tote Bag</option><option>Funda celular</option>
+            </select>
+          </div>
+          <div class="field"><label>Ganancia por venta (USD)</label><input id="trkGanancia" type="number" value="12" min="1"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Ventas hasta hoy</label><input id="trkVentasN" type="number" value="0" min="0"></div>
+          <div class="field"><label>Estado</label>
+            <select id="trkEstado">
+              <option value="active">🟢 Activo</option>
+              <option value="test">🟡 Testeando</option>
+              <option value="paused">⚫ Pausado</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-g btn-sm" onclick="addProduct()">+ Agregar producto</button>
+
+        <div style="margin-top:20px;overflow-x:auto">
+          <table class="tracker-table" id="trackerTable">
+            <thead><tr><th>Producto</th><th>Nicho</th><th>Tipo</th><th>Ventas</th><th>USD</th><th>Estado</th><th></th></tr></thead>
+            <tbody id="trackerBody"><tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Todavía no agregaste productos. Empezá arriba ↑</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CALC ═══ -->
+    <div class="page" id="page-calc">
+      <div class="card">
+        <div class="card-head"><div class="card-title">CALCULADORA DE GANANCIAS</div><span class="badge badge-y">USD + ARS</span></div>
+        <div class="field-row">
+          <div class="field"><label>Productos en tu tienda</label><input type="number" id="cProd" value="30" oninput="calcular()"></div>
+          <div class="field"><label>Visitas mensuales</label><input type="number" id="cVis" value="500" oninput="calcular()"></div>
+          <div class="field"><label>% conversión Etsy</label><input type="number" id="cConv" value="1.5" step="0.1" oninput="calcular()"></div>
+          <div class="field"><label>Ganancia promedio/venta (USD)</label><input type="number" id="cGan" value="12" oninput="calcular()"></div>
+        </div>
+        <div class="calc-result">
+          <div class="cr-metric"><div class="cr-label">VENTAS/MES</div><div class="cr-val" id="rVentas">8</div><div class="cr-sub">unidades</div></div>
+          <div class="cr-metric"><div class="cr-label">GANANCIA USD</div><div class="cr-val" id="rUSD">$96</div><div class="cr-sub">por mes</div></div>
+          <div class="cr-metric"><div class="cr-label">EN PESOS 🇦🇷</div><div class="cr-val" id="rARS">$115K</div><div class="cr-sub">aprox blue</div></div>
+        </div>
+        <div class="info info-g" style="margin-top:14px"><strong>📈 Con tus 230K de terror:</strong> Un solo post viral puede triplicar tus visitas ese mes. Ajustá las visitas a 3.000-5.000 para ver el potencial real.</div>
+      </div>
+    </div>
+
+    <!-- ═══ CHECKLIST ═══ -->
+    <div class="page" id="page-checklist">
+      <div class="card">
+        <div class="card-head"><div class="card-title">CHECKLIST DE LANZAMIENTO</div><span class="badge badge-g">PASO A PASO</span></div>
+        <div class="grid2" style="margin-bottom:16px">
+          <div class="metric"><div class="metric-icon">✅</div><div class="metric-val" id="chkDone">0</div><div class="metric-label">Completados</div></div>
+          <div class="metric"><div class="metric-icon">📋</div><div class="metric-val" id="chkTotal">0</div><div class="metric-label">Total de pasos</div></div>
+        </div>
+
+        <div class="card-title" style="font-size:16px;margin-bottom:12px">SEMANA 1 — SETUP</div>
+        <div class="steps" id="chk-setup">
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">1</div><div class="step-body"><div class="step-title">Crear cuenta en Payoneer</div><div class="step-desc">Para cobrar en USD desde Argentina. Gratis, 10 minutos.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">2</div><div class="step-body"><div class="step-title">Crear cuenta en Printful</div><div class="step-desc">El proveedor que imprime y envía. Sin costo hasta que vendés.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">3</div><div class="step-body"><div class="step-title">Abrir tienda en Etsy</div><div class="step-desc">Conectar con Payoneer. Costo: $0.20 USD por producto.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">4</div><div class="step-body"><div class="step-title">Conectar Printful con Etsy</div><div class="step-desc">En Printful → Stores → conectar Etsy. Automático.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">5</div><div class="step-body"><div class="step-title">Generar nombre de tienda con IA</div><div class="step-desc">Usar el generador de esta app para crear el branding.</div></div></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="card-title" style="font-size:16px;margin-bottom:12px">SEMANA 1-2 — PRIMEROS DISEÑOS</div>
+        <div class="steps">
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">6</div><div class="step-body"><div class="step-title">Generar 30 frases con IA</div><div class="step-desc">Usar el generador de frases de esta app. Terror + motivación.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">7</div><div class="step-body"><div class="step-title">Diseñar 10 productos en Canva</div><div class="step-desc">Buscar "t-shirt design" en templates. 15-20 min por diseño.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">8</div><div class="step-body"><div class="step-title">Subir productos a Printful</div><div class="step-desc">Diseño en remeras, tazas, posters. Se sincroniza con Etsy solo.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">9</div><div class="step-body"><div class="step-title">Optimizar listings con IA</div><div class="step-desc">Usar el generador de listings de esta app para cada producto.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">10</div><div class="step-body"><div class="step-title">Tener mínimo 10 productos activos</div><div class="step-desc">Etsy necesita volumen para mostrar tus productos en búsquedas.</div></div></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="card-title" style="font-size:16px;margin-bottom:12px">SEMANA 2-3 — LANZAMIENTO EN REDES</div>
+        <div class="steps">
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">11</div><div class="step-body"><div class="step-title">Post de lanzamiento en Facebook (230K)</div><div class="step-desc">Usar el generador de copies de esta app. Presentar la tienda.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">12</div><div class="step-body"><div class="step-title">Primer video TikTok del producto</div><div class="step-desc">15-30 segundos. Mockup del producto + música de terror.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">13</div><div class="step-body"><div class="step-title">Link de Etsy en bio de todas las redes</div><div class="step-desc">Facebook, TikTok, Instagram, YouTube. Tráfico pasivo.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">14</div><div class="step-body"><div class="step-title">Crear perfil en Pinterest</div><div class="step-desc">Subir los diseños como pines. Tráfico orgánico a largo plazo.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">15</div><div class="step-body"><div class="step-title">Generar calendario de contenido con IA</div><div class="step-desc">Usar el generador de esta app para planear la semana.</div></div></div>
+        </div>
+
+        <div class="sep"></div>
+        <div class="card-title" style="font-size:16px;margin-bottom:12px">MES 2-3 — ESCALA</div>
+        <div class="steps">
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">16</div><div class="step-body"><div class="step-title">Llegar a 30+ productos en Etsy</div><div class="step-desc">Seguir el ritmo: 5 diseños nuevos por semana.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">17</div><div class="step-body"><div class="step-title">Conseguir primeras 3 reseñas en Etsy</div><div class="step-desc">Fundamental para que el algoritmo te muestre. Pedirle a compradores.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">18</div><div class="step-body"><div class="step-title">Abrir segunda tienda Etsy (Motivación)</div><div class="step-desc">Cuando terror esté funcionando, lanzás la segunda tienda.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">19</div><div class="step-body"><div class="step-title">Testear pauta paga $3/día con Payoneer</div><div class="step-desc">Solo cuando tengas ventas orgánicas. Escalar lo que ya funciona.</div></div></div>
+          <div class="step" onclick="chkToggle(this)"><div class="step-n">20</div><div class="step-body"><div class="step-title">Registrarte en monotributo exportación</div><div class="step-desc">Cuando los ingresos sean regulares. Consultar contador.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SETUP ═══ -->
+    <div class="page" id="page-setup">
+      <div class="card">
+        <div class="card-head"><div class="card-title">SETUP — CUENTAS A CREAR</div><span class="badge badge-g">GRATIS</span></div>
+        <div class="steps">
+          <div class="step" onclick="this.classList.toggle('done')"><div class="step-n">1</div><div class="step-body"><div class="step-title">Payoneer</div><div class="step-desc">Cuenta bancaria en USD. Etsy deposita acá cada lunes. <a href="https://payoneer.com" target="_blank" style="color:var(--g)">payoneer.com →</a></div><div class="step-sub">10 min · Gratis</div></div></div>
+          <div class="step" onclick="this.classList.toggle('done')"><div class="step-n">2</div><div class="step-body"><div class="step-title">Printful</div><div class="step-desc">Imprime y envía a 180+ países. Sin costo hasta que vendés. <a href="https://printful.com" target="_blank" style="color:var(--g)">printful.com →</a></div><div class="step-sub">5 min · Gratis</div></div></div>
+          <div class="step" onclick="this.classList.toggle('done')"><div class="step-n">3</div><div class="step-body"><div class="step-title">Etsy</div><div class="step-desc">Tu tienda global. 90M compradores activos. Conectar Payoneer al abrir. <a href="https://etsy.com/sell" target="_blank" style="color:var(--g)">etsy.com/sell →</a></div><div class="step-sub">15 min · $0.20 USD/producto</div></div></div>
+          <div class="step" onclick="this.classList.toggle('done')"><div class="step-n">4</div><div class="step-body"><div class="step-title">Canva</div><div class="step-desc">Para diseñar. Plan gratuito alcanza. Buscar "t-shirt design" en templates. <a href="https://canva.com" target="_blank" style="color:var(--g)">canva.com →</a></div><div class="step-sub">Gratis</div></div></div>
+          <div class="step" onclick="this.classList.toggle('done')"><div class="step-n">5</div><div class="step-body"><div class="step-title">Conectar Printful + Etsy</div><div class="step-desc">Dentro de Printful → Stores → Add Store → Etsy. Automático.</div><div class="step-sub">5 min · Gratis</div></div></div>
+        </div>
+        <div class="info"><strong>⚠️ Tip Argentina:</strong> Etsy puede pedir verificación con foto de DNI + selfie. Normal, miles de argentinos tienen tiendas activas. Pagá los ads y listings con la tarjeta Payoneer.</div>
+      </div>
+    </div>
+
+    <!-- ═══ M1: GENERADOR DE ARTE ═══ -->
+    <div class="page" id="page-arte">
+      <div class="hero" style="background:linear-gradient(135deg,#0a0a1a 0%,#080808 55%,#1a0a10 100%)">
+        <div class="hero-bg-char" style="color:var(--p)">✦</div>
+        <div class="hero-tag" style="color:var(--p)">MÓDULO 1 · PROMPT ENGINEERING</div>
+        <div class="hero-title">GENERADOR DE<br><span style="color:var(--p)">ARTE IA</span></div>
+        <div class="hero-desc">Prompts estructurados para Midjourney y DALL-E que generan diseños de terror originales sin problemas de copyright. Estilos: grabado antiguo, folk horror y surrealismo oscuro.</div>
+      </div>
+
+      <div class="card" style="border-color:rgba(167,139,250,.2)">
+        <div class="card-head"><div class="card-title">GENERADOR DE PROMPTS IA</div><span class="badge badge-p">MIDJOURNEY · DALL-E</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Completá los campos y generá un prompt profesional listo para pegar en Midjourney o DALL-E.</p>
+        <div class="field-row">
+          <div class="field"><label>Estilo visual</label>
+            <select id="arteEstilo">
+              <option value="grabado antiguo victoriano, estilo woodcut, cross-hatching, ink illustration, vintage engraving">🖨️ Grabado Victoriano</option>
+              <option value="folk horror, rural dark aesthetic, pagan symbols, hand-drawn, folk art, disturbing pastoral">🌾 Folk Horror</option>
+              <option value="dark surrealism, dreamlike, Salvador Dali inspired but original, melting forms, impossible geometry">🌀 Surrealismo Oscuro</option>
+              <option value="gothic illustration, ornate borders, cathedral architecture, gargoyles, medieval manuscript style">🏰 Gótico Medieval</option>
+              <option value="vintage horror movie poster, 1950s B-movie aesthetic, retro typography, halftone dots">🎬 Retro Horror Poster</option>
+              <option value="cryptid art, mysterious creature, Pacific Northwest style, grainy, foggy, found-footage aesthetic">👁️ Cryptid Art</option>
+              <option value="dark academia aesthetic, old library, occult symbols, candlelight, antique books">📚 Dark Academia</option>
+              <option value="witch aesthetic, herbalism, moon phases, botanical horror, poisonous plants illustrated">🌙 Witch Botanical</option>
+            </select>
+          </div>
+          <div class="field"><label>Sujeto principal</label>
+            <input id="arteSujeto" placeholder='Ej: "calavera con flores", "ojo gigante", "casa abandonada"'>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Producto destino</label>
+            <select id="arteProducto">
+              <option value="t-shirt design, transparent background, centered composition, no text">👕 Remera</option>
+              <option value="mug wrap design, horizontal composition, seamless pattern, no text">☕ Taza</option>
+              <option value="poster art, vertical composition, full bleed, dramatic">🖼️ Poster</option>
+              <option value="sticker design, clean edges, bold outlines, transparent background">🏷️ Sticker</option>
+            </select>
+          </div>
+          <div class="field"><label>Paleta de colores</label>
+            <select id="arteColor">
+              <option value="black and white, high contrast, stark">⚫ Blanco y negro</option>
+              <option value="sepia tones, aged paper, warm browns, dark red accents">🟤 Sepia vintage</option>
+              <option value="deep red and black, blood red accents, noir palette">🔴 Rojo y negro</option>
+              <option value="muted greens and blacks, swamp palette, sickly yellow">🟢 Verde pantano</option>
+              <option value="purple and black, moonlight silver, gothic violet">🟣 Gótico violeta</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label style="margin-bottom:6px">Elementos a EVITAR (anti-prompt)</label>
+          <input id="arteEvitar" value="text, watermark, logo, copyright symbols, photorealistic faces, brand names, movie characters" style="margin-bottom:14px">
+        </div>
+        <button class="btn btn-p" onclick="genPromptArte()">🎨 Generar prompt completo</button>
+        <div class="ai-box" id="arteOutput"><div class="ai-placeholder">El prompt aparecerá acá con versiones para Midjourney y DALL-E, listo para copiar.</div></div>
+      </div>
+
+      <div class="card" style="border-color:rgba(167,139,250,.15)">
+        <div class="card-head"><div class="card-title">BIBLIOTECA DE PROMPTS BASE</div><span class="badge badge-p">LISTOS PARA USAR</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Prompts probados que generan diseños vendibles. Hacé click para copiar.</p>
+        <div id="promptLibrary" style="display:flex;flex-direction:column;gap:8px">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ M2: ANALISTA TENDENCIAS ═══ -->
+    <div class="page" id="page-tendencias">
+      <div class="hero" style="background:linear-gradient(135deg,#0a1a0a 0%,#080808 55%,#0a0a1a 100%)">
+        <div class="hero-bg-char" style="color:var(--g)">📈</div>
+        <div class="hero-tag" style="color:var(--g)">MÓDULO 2 · MARKET INTELLIGENCE</div>
+        <div class="hero-title">ANALISTA DE<br><span style="color:var(--g)">TENDENCIAS</span></div>
+        <div class="hero-desc">Identificá qué sub-nichos de terror están vendiendo en Etsy ahora y cruzalos con tu audiencia de 230K para encontrar los productos con mayor probabilidad de venta.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">MAPA DE TENDENCIAS ETSY</div><span class="badge badge-y">ACTUALIZADO</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Sub-nichos de terror ordenados por potencial de ventas vs. competencia en Etsy ahora.</p>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border)">
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Sub-nicho</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Demanda</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Competencia</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Overlap 230K</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Score</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Acción</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">True Crime</td><td style="padding:10px 12px;color:var(--r)">🔥🔥🔥 Alta</td><td style="padding:10px 12px;color:var(--y)">Media</td><td style="padding:10px 12px;color:var(--g)">85%</td><td style="padding:10px 12px"><span style="background:rgba(0,255,135,.15);color:var(--g);border:1px solid rgba(0,255,135,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">9.2/10</span></td><td style="padding:10px 12px"><span style="color:var(--g);font-size:12px">⚡ Prioritario</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Dark Academia</td><td style="padding:10px 12px;color:var(--r)">🔥🔥🔥 Alta</td><td style="padding:10px 12px;color:var(--y)">Media</td><td style="padding:10px 12px;color:var(--g)">78%</td><td style="padding:10px 12px"><span style="background:rgba(0,255,135,.15);color:var(--g);border:1px solid rgba(0,255,135,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">8.9/10</span></td><td style="padding:10px 12px"><span style="color:var(--g);font-size:12px">⚡ Prioritario</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Cryptids</td><td style="padding:10px 12px;color:var(--o)">🔥🔥 Media-alta</td><td style="padding:10px 12px;color:var(--g)">Baja</td><td style="padding:10px 12px;color:var(--y)">72%</td><td style="padding:10px 12px"><span style="background:rgba(255,215,0,.15);color:var(--y);border:1px solid rgba(255,215,0,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">8.5/10</span></td><td style="padding:10px 12px"><span style="color:var(--y);font-size:12px">✅ Muy bueno</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Vintage Horror</td><td style="padding:10px 12px;color:var(--o)">🔥🔥 Media-alta</td><td style="padding:10px 12px;color:var(--y)">Media</td><td style="padding:10px 12px;color:var(--y)">80%</td><td style="padding:10px 12px"><span style="background:rgba(255,215,0,.15);color:var(--y);border:1px solid rgba(255,215,0,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">8.3/10</span></td><td style="padding:10px 12px"><span style="color:var(--y);font-size:12px">✅ Muy bueno</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Folk Horror</td><td style="padding:10px 12px;color:var(--o)">🔥🔥 Media</td><td style="padding:10px 12px;color:var(--g)">Baja</td><td style="padding:10px 12px;color:var(--y)">65%</td><td style="padding:10px 12px"><span style="background:rgba(255,215,0,.15);color:var(--y);border:1px solid rgba(255,215,0,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">8.1/10</span></td><td style="padding:10px 12px"><span style="color:var(--y);font-size:12px">✅ Muy bueno</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Terror Latino</td><td style="padding:10px 12px;color:var(--o)">🔥🔥 Media</td><td style="padding:10px 12px;color:var(--g)">Muy baja</td><td style="padding:10px 12px;color:var(--g)">90%</td><td style="padding:10px 12px"><span style="background:rgba(0,255,135,.15);color:var(--g);border:1px solid rgba(0,255,135,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">8.7/10</span></td><td style="padding:10px 12px"><span style="color:var(--g);font-size:12px">⚡ Nicho libre</span></td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;font-weight:600">Witch Aesthetic</td><td style="padding:10px 12px;color:var(--r)">🔥🔥🔥 Alta</td><td style="padding:10px 12px;color:var(--r)">Alta</td><td style="padding:10px 12px;color:var(--y)">60%</td><td style="padding:10px 12px"><span style="background:rgba(255,107,53,.15);color:var(--o);border:1px solid rgba(255,107,53,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">7.2/10</span></td><td style="padding:10px 12px"><span style="color:var(--dim);font-size:12px">⚠️ Competido</span></td></tr>
+              <tr><td style="padding:10px 12px;font-weight:600">Slasher / 80s Horror</td><td style="padding:10px 12px;color:var(--r)">🔥🔥🔥 Alta</td><td style="padding:10px 12px;color:var(--r)">Muy alta</td><td style="padding:10px 12px;color:var(--r)">95%</td><td style="padding:10px 12px"><span style="background:rgba(255,68,68,.15);color:var(--r);border:1px solid rgba(255,68,68,.3);padding:2px 8px;border-radius:3px;font-family:'Space Mono',monospace;font-size:11px">6.1/10</span></td><td style="padding:10px 12px"><span style="color:var(--r);font-size:12px">❌ Copyright</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:rgba(0,255,135,.15)">
+        <div class="card-head"><div class="card-title">ANALIZADOR DE NICHO CON IA</div><span class="badge badge-g">ANÁLISIS PROFUNDO</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">Ingresá cualquier sub-nicho y la IA te analiza su potencial, competencia en Etsy y cómo conectarlo con tu audiencia de 230K.</p>
+        <div class="field-row">
+          <div class="field"><label>Sub-nicho a analizar</label>
+            <input id="tendNicho" placeholder='Ej: "liminal spaces horror", "deep sea creatures", "analog horror"'>
+          </div>
+          <div class="field"><label>Enfoque del análisis</label>
+            <select id="tendEnfoque">
+              <option value="potencial de ventas en Etsy y competencia">Ventas Etsy</option>
+              <option value="overlap con audiencia de terror hispanohablante">Overlap audiencia</option>
+              <option value="ideas de productos específicos para ese nicho">Ideas de productos</option>
+              <option value="análisis completo de oportunidad">Análisis completo</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-g" onclick="genTendencias()">📈 Analizar nicho</button>
+        <div class="ai-box" id="tendenciasOutput"><div class="ai-placeholder">El análisis aparecerá acá con potencial, oportunidades y recomendaciones concretas.</div></div>
+      </div>
+    </div>
+
+    <!-- ═══ M3: STORYTELLING ═══ -->
+    <div class="page" id="page-storytelling">
+      <div class="hero" style="background:linear-gradient(135deg,#1a0808 0%,#080808 55%,#0a0818 100%)">
+        <div class="hero-bg-char" style="color:var(--r)">🎭</div>
+        <div class="hero-tag" style="color:var(--r)">MÓDULO 3 · CONVERSIÓN DE AUDIENCIA</div>
+        <div class="hero-title">STORYTELLING<br><span style="color:var(--r)">230K FANS</span></div>
+        <div class="hero-desc">Sistema para convertir fans en compradores sin saturar el feed. Regla 80/20 con storytelling de producto integrado naturalmente al contenido de terror.</div>
+      </div>
+
+      <div class="card" style="border-color:rgba(255,68,68,.2)">
+        <div class="card-head"><div class="card-title">GENERADOR DE POSTS STORYTELLING</div><span class="badge badge-r">CONVIERTE SIN VENDER</span></div>
+        <p style="font-size:13px;color:var(--muted);margin-bottom:14px">La técnica: contás una historia de terror real → el producto aparece como parte natural de la narrativa, nunca como publicidad directa.</p>
+        <div class="field-row">
+          <div class="field"><label>Producto a integrar</label>
+            <input id="storyProducto" placeholder='Ej: "remera con calavera victoriana", "taza true crime"'>
+          </div>
+          <div class="field"><label>Tipo de storytelling</label>
+            <select id="storyTipo">
+              <option value="historia de terror corta donde el producto aparece naturalmente al final">Historia de terror</option>
+              <option value="curiosidad o dato perturbador que conecta con el producto">Dato perturbador</option>
+              <option value="historia personal del creador relacionada al terror y al producto">Historia personal</option>
+              <option value="leyenda urbana o mito que conecta con la estética del producto">Leyenda urbana</option>
+              <option value="pregunta filosófica oscura que lleva al producto">Pregunta oscura</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Plataforma</label>
+            <select id="storyPlataforma">
+              <option value="Facebook (post largo, 200-400 palabras, audiencia de 230K fans de terror)">Facebook 230K</option>
+              <option value="TikTok (script de video, 15-30 segundos, con ganchos visuales)">TikTok Script</option>
+              <option value="Instagram (caption corto, máximo 150 palabras, con hashtags)">Instagram</option>
+            </select>
+          </div>
+          <div class="field"><label>Intensidad del terror</label>
+            <select id="storyIntensidad">
+              <option value="perturbador pero no gore, psicológico">Psicológico</option>
+              <option value="humor negro y terror, irónico">Humor negro</option>
+              <option value="misterioso y atmosférico, más poético">Atmosférico</option>
+              <option value="gore moderado, visceral pero no explícito">Visceral</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-r" onclick="genStorytelling()">🎭 Generar storytelling</button>
+        <div class="ai-box" id="storytellingOutput"><div class="ai-placeholder">El post con storytelling aparecerá acá. El producto se menciona naturalmente, sin parecer publicidad.</div></div>
+      </div>
+
+      <div class="card" style="border-color:rgba(255,68,68,.15)">
+        <div class="card-head"><div class="card-title">REGLA 80/20 — PLAN MENSUAL</div><span class="badge badge-r">SIN SATURAR</span></div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border)">
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Semana</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Posts Terror Puro (80%)</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Posts con Producto (20%)</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Tipo de integración</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;color:var(--dim)">Semana 1</td><td style="padding:10px 12px">4 posts (meme, historia, imagen, video)</td><td style="padding:10px 12px;color:var(--r)">1 post</td><td style="padding:10px 12px;color:var(--muted)">Historia de terror + producto al final</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;color:var(--dim)">Semana 2</td><td style="padding:10px 12px">4 posts (curiosidad, reel, debate, imagen)</td><td style="padding:10px 12px;color:var(--r)">1 post</td><td style="padding:10px 12px;color:var(--muted)">Dato perturbador + producto</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px;color:var(--dim)">Semana 3</td><td style="padding:10px 12px">4 posts normales</td><td style="padding:10px 12px;color:var(--r)">1 post</td><td style="padding:10px 12px;color:var(--muted)">Leyenda urbana + diseño</td></tr>
+              <tr><td style="padding:10px 12px;color:var(--dim)">Semana 4</td><td style="padding:10px 12px">4 posts normales</td><td style="padding:10px 12px;color:var(--r)">1 post</td><td style="padding:10px 12px;color:var(--muted)">Historia personal del creador</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info info-r" style="margin-top:14px"><strong>🔑 Clave:</strong> Nunca uses frases como "comprá acá" o "link en bio" en los posts de storytelling. El CTA va al final, separado, como PS. Ej: <em>"PD: Si te gustó la estética, tenemos algo para vos 👉 link en bio"</em></div>
+      </div>
+    </div>
+
+    <!-- ═══ M4: MÁRGENES ARGENTINA ═══ -->
+    <div class="page" id="page-margenes">
+      <div class="hero" style="background:linear-gradient(135deg,#0a1400 0%,#080808 55%,#140a00 100%)">
+        <div class="hero-bg-char" style="color:var(--g)">🧮</div>
+        <div class="hero-tag" style="color:var(--g)">MÓDULO 4 · FINANZAS ARGENTINA</div>
+        <div class="hero-title">CALCULADORA DE<br><span style="color:var(--g)">MÁRGENES REALES</span></div>
+        <div class="hero-desc">Precios considerando Printful, comisiones Etsy (6.5% + transaccionales), retiro vía Payoneer y conversión a pesos. Sin sorpresas.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">CALCULADORA DE PRECIO REAL</div><span class="badge badge-g">DESGLOSE COMPLETO</span></div>
+        <div class="field-row">
+          <div class="field"><label>Producto</label>
+            <select id="mrgProducto" onchange="calcMargenes()">
+              <option value="11.50">👕 Remera Unisex (costo $11.50)</option>
+              <option value="8.95">👕 Remera Women (costo $8.95)</option>
+              <option value="5.95">☕ Taza 11oz (costo $5.95)</option>
+              <option value="7.45">☕ Taza 15oz (costo $7.45)</option>
+              <option value="26.99">🧥 Hoodie (costo $26.99)</option>
+              <option value="6.50">🎒 Tote Bag (costo $6.50)</option>
+              <option value="9.95">🖼️ Poster A3 (costo $9.95)</option>
+              <option value="4.25">📱 Funda iPhone (costo $4.25)</option>
+            </select>
+          </div>
+          <div class="field"><label>Precio de venta en Etsy (USD)</label>
+            <input type="number" id="mrgPrecio" value="26" min="5" step="0.5" oninput="calcMargenes()">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Costo de envío que cobrás (USD)</label>
+            <input type="number" id="mrgEnvio" value="4.99" min="0" step="0.5" oninput="calcMargenes()">
+          </div>
+          <div class="field"><label>Pauta pagada por venta (USD)</label>
+            <input type="number" id="mrgAds" value="0" min="0" step="0.5" oninput="calcMargenes()">
+          </div>
+        </div>
+
+        <div id="mrgResult" style="background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:20px;margin-top:4px">
+          <!-- rendered by JS -->
+        </div>
+
+        <div class="info info-g" style="margin-top:14px">
+          <strong>📊 Comisiones Etsy exactas:</strong><br>
+          • Listing fee: $0.20 USD por producto (se renueva cada 4 meses)<br>
+          • Transaction fee: 6.5% del precio total (precio + envío)<br>
+          • Payment processing: 3% + $0.25 USD por transacción<br>
+          • Offsite Ads fee: 15% si Etsy promociona y vende (opcional evitar si vendés menos de $10K/año)
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">RETIRO A ARGENTINA</div><span class="badge badge-y">PAYONEER → PESOS</span></div>
+        <div style="overflow-x:auto">
+          <table style="width:100%;border-collapse:collapse;font-size:13px">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border)">
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Paso</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Plataforma</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Comisión</th>
+                <th style="padding:10px 12px;text-align:left;font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase">Timing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px">1. Venta en Etsy</td><td style="padding:10px 12px;color:var(--y)">Etsy</td><td style="padding:10px 12px;color:var(--r)">~10% total</td><td style="padding:10px 12px;color:var(--muted)">Inmediato</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px">2. Depósito a Payoneer</td><td style="padding:10px 12px;color:var(--y)">Etsy → Payoneer</td><td style="padding:10px 12px;color:var(--g)">Gratis</td><td style="padding:10px 12px;color:var(--muted)">Cada lunes</td></tr>
+              <tr style="border-bottom:1px solid var(--border)"><td style="padding:10px 12px">3. Retiro a banco AR</td><td style="padding:10px 12px;color:var(--y)">Payoneer → Banco</td><td style="padding:10px 12px;color:var(--o)">~2% + $1.50 USD</td><td style="padding:10px 12px;color:var(--muted)">2-5 días hábiles</td></tr>
+              <tr><td style="padding:10px 12px">4. Conversión a pesos</td><td style="padding:10px 12px;color:var(--y)">Banco / Cripto</td><td style="padding:10px 12px;color:var(--muted)">Varía según método</td><td style="padding:10px 12px;color:var(--muted)">Inmediato</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info" style="margin-top:14px"><strong>💡 Tip:</strong> Muchos vendedores argentinos usan Payoneer → Exchange P2P (Binance, LocalBitcoins) para obtener tipo de cambio más favorable que el bancario oficial. Consultá con un contador sobre declaración AFIP de ingresos del exterior.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">SIMULADOR MENSUAL</div><span class="badge badge-g">EN PESOS 🇦🇷</span></div>
+        <div class="field-row">
+          <div class="field"><label>Ventas mensuales estimadas</label>
+            <input type="number" id="simVentas" value="30" oninput="calcSimulador()">
+          </div>
+          <div class="field"><label>Ganancia promedio por venta (USD)</label>
+            <input type="number" id="simGanancia" value="12" oninput="calcSimulador()">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Inversión en ads (USD/mes)</label>
+            <input type="number" id="simAds" value="0" oninput="calcSimulador()">
+          </div>
+          <div class="field"><label>Tipo de cambio USD (pesos)</label>
+            <input type="number" id="simTC" value="1200" oninput="calcSimulador()">
+          </div>
+        </div>
+        <div id="simResult" style="background:linear-gradient(135deg,rgba(0,255,135,.07),rgba(0,255,135,.02));border:1px solid rgba(0,255,135,.2);border-radius:8px;padding:20px;margin-top:4px">
+          <!-- rendered by JS -->
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</main><!-- /main -->
+
+<script>
+// ── CONTEXT del usuario para la IA ──
+const USER_CONTEXT = `Sos un asistente experto en Print on Demand (POD) para un emprendedor argentino con estas características:
+- Página de Facebook nicho TERROR: 230.000 seguidores hispanohablantes, edad 30-45 años, contenido mixto (imágenes, videos, historias de terror)
+- TikTok terror cuenta 1: 12.000 seguidores
+- TikTok terror cuenta 2: 8.000 seguidores  
+- YouTube terror: 8.000 suscriptores
+- Página Facebook nicho FÚTBOL: 13.000 seguidores
+- Página Facebook nicho RECETAS: 26.000 seguidores
+- País: Argentina
+- Presupuesto publicidad: menos de $50 USD/mes
+- Objetivo: testear antes de invertir, crecer sostenidamente
+- Modelo de negocio: Print on Demand con Printful + Etsy, cobrar en USD con Payoneer
+- Nichos a trabajar: TERROR (prioridad, ya tiene audiencia) y MOTIVACIÓN (en paralelo, mes 2)
+- Estrategia: empezar orgánico con audiencia de terror, después escalar con pauta
+
+Respondé siempre en español rioplatense, de forma directa y práctica. Sin rodeos. Enfocate en acciones concretas.`;
+
+// ── NAVIGATION ──
+const PAGE_INFO = {
+  home: {tag:'INICIO', name:'DASHBOARD'},
+  asistente: {tag:'IA TOOL', name:'ASISTENTE ESTRATÉGICO'},
+  listing: {tag:'IA TOOL', name:'GENERADOR ETSY LISTING'},
+  copies: {tag:'IA TOOL', name:'COPIES PARA REDES'},
+  frases: {tag:'IA TOOL', name:'GENERADOR DE FRASES'},
+  nombre: {tag:'IA TOOL', name:'NOMBRE DE TIENDA'},
+  calendario: {tag:'IA TOOL', name:'CALENDARIO DE CONTENIDO'},
+  terror: {tag:'NICHO', name:'TERROR — OVERVIEW'},
+  'terror-sub': {tag:'NICHO', name:'SUB-NICHOS TERROR'},
+  'terror-redes': {tag:'NICHO', name:'TUS 230K — ESTRATEGIA'},
+  motiv: {tag:'NICHO', name:'MOTIVACIÓN — OVERVIEW'},
+  arte: {tag:'SISTEMA INTEGRAL · M1', name:'GENERADOR DE ARTE IA'},
+  tendencias: {tag:'SISTEMA INTEGRAL · M2', name:'ANALISTA DE TENDENCIAS'},
+  storytelling: {tag:'SISTEMA INTEGRAL · M3', name:'STORYTELLING 230K'},
+  margenes: {tag:'SISTEMA INTEGRAL · M4', name:'MÁRGENES ARGENTINA'},
+  tracker: {tag:'NEGOCIO', name:'TRACKER DE PRODUCTOS'},
+  calc: {tag:'NEGOCIO', name:'CALCULADORA USD'},
+  checklist: {tag:'NEGOCIO', name:'CHECKLIST LANZAMIENTO'},
+  setup: {tag:'SETUP', name:'CUENTAS A CREAR'},
+};
+
+function go(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + id)?.classList.add('active');
+  const info = PAGE_INFO[id] || {tag:'',name:id.toUpperCase()};
+  document.getElementById('pageTag').textContent = info.tag;
+  document.getElementById('pageName').textContent = info.name;
+  document.querySelectorAll('.sb-item').forEach(n => {
+    if (n.getAttribute('onclick')?.includes(`'${id}'`)) n.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+// ── TOAST ──
+function toast(msg, duration=2200) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+// ── COPY ──
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    if (btn) { const orig = btn.textContent; btn.textContent = '✓ Copiado'; btn.classList.add('ok'); setTimeout(()=>{btn.textContent=orig;btn.classList.remove('ok')},2000); }
+    else toast('✓ Copiado al portapapeles');
+  });
+}
+
+// ── LOADING ──
+function setLoading(id) {
+  if (!GEMINI_KEY) {
+    document.getElementById(id).innerHTML = `<div style="color:var(--y);font-size:13px">⚠️ Ingresá tu API Key de Gemini en el panel izquierdo para usar esta función.<br><br><a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--g)">Obtener API Key gratis en aistudio.google.com →</a></div>`;
+    return false;
+  }
+  document.getElementById(id).innerHTML = `<div style="display:flex;align-items:center;gap:10px;color:var(--g);font-size:13px">Generando con Gemini <div class="pulse-dots"><span></span><span></span><span></span></div></div>`;
+  return true;
+}
+
+// ── GEMINI API ──
+let GEMINI_KEY = localStorage.getItem('gemini_key') || '';
+if (GEMINI_KEY) {
+  document.getElementById('geminiKeyInput').value = GEMINI_KEY;
+  document.getElementById('apiStatus').innerHTML = '🟢 API Key activa';
+  document.getElementById('apiStatus').style.color = 'var(--g)';
+}
+
+function saveKey() {
+  GEMINI_KEY = document.getElementById('geminiKeyInput').value.trim();
+  localStorage.setItem('gemini_key', GEMINI_KEY);
+  const status = document.getElementById('apiStatus');
+  if (GEMINI_KEY) {
+    status.innerHTML = '🟡 Key guardada — probá un generador';
+    status.style.color = 'var(--y)';
+  } else {
+    status.innerHTML = '⚪ Sin API Key — <a href="https://aistudio.google.com/apikey" target="_blank" style="color:var(--g);text-decoration:none">Obtener gratis →</a>';
+    status.style.color = 'var(--muted)';
+  }
+}
+
+async function testKey() {
+  if (!GEMINI_KEY) { toast('⚠️ Ingresá tu API Key primero'); return; }
+  const status = document.getElementById('apiStatus');
+  status.innerHTML = '🔄 Probando...'; status.style.color = 'var(--y)';
+  try {
+    await callAI('Respondé solo: OK');
+    status.innerHTML = '🟢 API Key activa y funcionando';
+    status.style.color = 'var(--g)';
+    toast('✅ Gemini conectado y funcionando');
+  } catch(e) {
+    status.innerHTML = '🔴 Key inválida o error';
+    status.style.color = 'var(--r)';
+    toast('❌ Error: revisá tu API Key');
+  }
+}
+
+async function callAI(prompt, systemExtra='') {
+  if (!GEMINI_KEY) throw new Error('Sin API Key');
+  const fullPrompt = USER_CONTEXT + (systemExtra ? '\n\n' + systemExtra : '') + '\n\n' + prompt;
+  const r = await fetch(
+    `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: fullPrompt }] }],
+        generationConfig: { maxOutputTokens: 1200, temperature: 0.8 }
+      })
+    }
+  );
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message);
+  return d.candidates?.[0]?.content?.parts?.[0]?.text || 'Sin respuesta.';
+}
+
+// ── CHAT con Gemini ──
+let chatHistory = [];
+
+async function sendChat() {
+  if (!GEMINI_KEY) { toast('⚠️ Ingresá tu API Key de Gemini primero'); return; }
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+  addChatMsg('user', msg);
+  chatHistory.push({ role: 'user', parts: [{ text: msg }] });
+  const typingId = addChatMsg('ai', '<div class="pulse-dots"><span></span><span></span><span></span></div>');
+  try {
+    const r = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`,
+      {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: USER_CONTEXT }] },
+          contents: chatHistory,
+          generationConfig: { maxOutputTokens: 1200, temperature: 0.85 }
+        })
+      }
+    );
+    const d = await r.json();
+    if (d.error) throw new Error(d.error.message);
+    const reply = d.candidates?.[0]?.content?.parts?.[0]?.text || 'Sin respuesta.';
+    chatHistory.push({ role: 'model', parts: [{ text: reply }] });
+    updateChatMsg(typingId, reply);
+  } catch(e) {
+    updateChatMsg(typingId, '❌ Error: ' + e.message);
+  }
+}
+
+function quickChat(msg) {
+  document.getElementById('chatInput').value = msg;
+  sendChat();
+}
+
+let msgId = 0;
+function addChatMsg(role, content) {
+  const id = 'msg-' + (++msgId);
+  const box = document.getElementById('chatMessages');
+  const isUser = role === 'user';
+  box.innerHTML += `<div class="chat-msg ${isUser?'user':''}" id="${id}">
+    <div class="chat-avatar ${isUser?'user-avatar':'ai-avatar'}">${isUser?'👤':'🧠'}</div>
+    <div class="chat-bubble ${isUser?'user-bubble':'ai-bubble'}">${content}</div>
+  </div>`;
+  box.scrollTop = box.scrollHeight;
+  return id;
+}
+
+function updateChatMsg(id, content) {
+  const el = document.getElementById(id);
+  if (el) el.querySelector('.chat-bubble').textContent = content;
+  document.getElementById('chatMessages').scrollTop = 99999;
+}
+
+// ── LISTING ──
+async function genListing() {
+  const producto = document.getElementById('listingProducto').value;
+  const nicho = document.getElementById('listingNicho').value;
+  const frase = document.getElementById('listingFrase').value || 'diseño original del nicho';
+  const idioma = document.getElementById('listingIdioma').value;
+  const precio = document.getElementById('listingPrecio').value;
+  if(!setLoading('listingOutput')) return;
+  try {
+    const text = await callAI(
+      `Generá un listing completo para Etsy en ${idioma} para un ${producto} del nicho "${nicho}" con la frase/concepto: "${frase}". Precio: $${precio} USD.\n\nIncluí:\n1. TÍTULO (máximo 140 caracteres, optimizado para SEO de Etsy, con palabras clave al inicio)\n2. DESCRIPCIÓN (3-4 párrafos, mencionar material, uso ideal, como regalo, garantía de calidad)\n3. TAGS (exactamente 13 etiquetas separadas por coma, mix de frases largas y cortas)\n4. CATEGORÍA ETSY sugerida\n\nFormateá bien la respuesta con encabezados claros.`,
+      'Respondé en español excepto el título, descripción y tags que deben ser en el idioma especificado.'
+    );
+    renderListing(text);
+  } catch(e) {
+    document.getElementById('listingOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+function renderListing(text) {
+  const box = document.getElementById('listingOutput');
+  // Parse tags
+  const tagsMatch = text.match(/TAGS[:\s]*([\s\S]+?)(?=\n[A-Z]|$)/i);
+  let tagsHtml = '';
+  if (tagsMatch) {
+    const tags = tagsMatch[1].split(/,|\n/).map(t => t.trim().replace(/^\d+\.\s*/,'')).filter(t => t.length > 1 && t.length < 50).slice(0,13);
+    if (tags.length) {
+      tagsHtml = `<div class="tag-block">${tags.map(t=>`<span class="etsy-tag" onclick="copyText('${t.replace(/'/g,"\\'")}',null);toast('Tag copiado: ${t.replace(/'/g,"\\'")}')">🏷 ${t}</span>`).join('')}</div>`;
+    }
+  }
+  box.innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+  ${tagsHtml}
+  <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+    <button class="copy-btn" onclick="copyText(document.querySelector('#listingOutput .ai-result').innerText, this)">📋 Copiar todo</button>
+  </div>`;
+}
+
+// ── COPIES ──
+async function genCopies() {
+  const producto = document.getElementById('copyProducto').value || 'producto de terror';
+  const red = document.getElementById('copyRed').value;
+  const objetivo = document.getElementById('copyObjetivo').value;
+  const tono = document.getElementById('copyTono').value;
+  if(!setLoading('copiesOutput')) return;
+  try {
+    const text = await callAI(
+      `Generá 3 copies distintos para promocionar "${producto}" en ${red}. Objetivo: ${objetivo}. Tono: ${tono}.\n\nCada copy debe incluir:\n- El texto completo del post\n- Hashtags relevantes (5-8)\n- Emoji apropiados\n- CTA claro con mención a "link en bio" o Etsy\n\nSeparalos claramente con "OPCIÓN 1:", "OPCIÓN 2:", "OPCIÓN 3:"`
+    );
+    document.getElementById('copiesOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#copiesOutput .ai-result').innerText,this)">📋 Copiar todo</button>`;
+  } catch(e) {
+    document.getElementById('copiesOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── FRASES ──
+async function genFrases() {
+  const nicho = document.getElementById('fraseNicho').value;
+  const idioma = document.getElementById('fraseIdioma').value;
+  const cantidad = document.getElementById('fraseCantidad').value;
+  const estilo = document.getElementById('fraseEstilo').value;
+  if(!setLoading('frasesOutput')) return;
+  try {
+    const text = await callAI(
+      `Generá exactamente ${cantidad} frases originales para estampar en remeras, tazas y posters para el nicho: ${nicho}.\nIdioma: ${idioma}. Estilo: ${estilo}.\nDeben ser originales (no clichés), con identidad de grupo y gancho emocional.\nRespondé SOLO con las frases numeradas, una por línea, sin explicaciones.`
+    );
+    const lines = text.split('\n').filter(l => l.trim());
+    let html = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px">';
+    lines.forEach(line => {
+      const f = line.replace(/^\d+[\.\-\)]\s*/, '').trim();
+      if (f && f.length > 2) {
+        html += `<div style="background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:border-color .15s" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+          <span style="font-size:13px;flex:1">${f}</span>
+          <button class="copy-btn" onclick="copyText('${f.replace(/'/g,"\\'")}',this)" style="flex-shrink:0;white-space:nowrap">Copiar</button>
+        </div>`;
+      }
+    });
+    html += '</div>';
+    document.getElementById('frasesOutput').innerHTML = html;
+  } catch(e) {
+    document.getElementById('frasesOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── NOMBRE ──
+async function genNombre() {
+  const nicho = document.getElementById('nombreNicho').value;
+  const estilo = document.getElementById('nombreEstilo').value;
+  const kw = document.getElementById('nombreKeywords').value;
+  if(!setLoading('nombreOutput')) return;
+  try {
+    const text = await callAI(
+      `Generá 8 opciones de nombre para una tienda Etsy de Print on Demand.\nNicho: ${nicho}. Estilo: ${estilo}. ${kw ? 'Palabras a considerar: ' + kw : ''}\n\nPara cada nombre incluí:\n- NOMBRE: (el nombre, máximo 20 caracteres, sin espacios para Etsy)\n- SLOGAN: (frase corta y memorable)\n- POR QUÉ: (1 línea de explicación)\n\nNombres deben ser únicos, brandables y fáciles de recordar. En inglés.`
+    );
+    document.getElementById('nombreOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#nombreOutput .ai-result').innerText,this)">📋 Copiar todo</button>`;
+  } catch(e) {
+    document.getElementById('nombreOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── CALENDARIO ──
+async function genCalendario() {
+  const nicho = document.getElementById('calNicho').value;
+  const freq = document.getElementById('calFrecuencia').value;
+  const plat = document.getElementById('calPlataformas').value;
+  const fecha = document.getElementById('calFecha').value;
+  const semana = fecha ? `semana del ${fecha}` : 'próxima semana';
+  if(!setLoading('calendarioOutput')) return;
+  try {
+    const text = await callAI(
+      `Creá un calendario de contenido detallado para la ${semana}.\nNicho: ${nicho}. Frecuencia: ${freq}. Plataformas: ${plat}.\n\nPara cada post incluí:\n- Día y plataforma\n- Tipo de contenido (video, imagen, reel, pin)\n- Tema específico del post\n- Hook o frase de apertura\n- CTA sugerido\n\nRecordá la regla 80/20: 80% contenido de valor, 20% promoción de productos. El contenido de terror debe ser auténtico y no solo publicidad.`
+    );
+    document.getElementById('calendarioOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#calendarioOutput .ai-result').innerText,this)">📋 Copiar todo</button>`;
+  } catch(e) {
+    document.getElementById('calendarioOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── TRACKER ──
+let products = JSON.parse(localStorage.getItem('pod_products') || '[]');
+
+function addProduct() {
+  const nombre = document.getElementById('trkNombre').value.trim();
+  if (!nombre) { toast('⚠️ Escribí un nombre'); return; }
+  products.push({
+    id: Date.now(),
+    nombre,
+    nicho: document.getElementById('trkNicho').value,
+    tipo: document.getElementById('trkTipo').value,
+    ganancia: parseFloat(document.getElementById('trkGanancia').value) || 12,
+    ventas: parseInt(document.getElementById('trkVentasN').value) || 0,
+    estado: document.getElementById('trkEstado').value,
+  });
+  saveProducts();
+  document.getElementById('trkNombre').value = '';
+  document.getElementById('trkVentasN').value = '0';
+  toast('✅ Producto agregado');
+}
+
+function deleteProduct(id) {
+  products = products.filter(p => p.id !== id);
+  saveProducts();
+}
+
+function saveProducts() {
+  try { localStorage.setItem('pod_products', JSON.stringify(products)); } catch(e){}
+  renderTracker();
+}
+
+function renderTracker() {
+  const tbody = document.getElementById('trackerBody');
+  if (!products.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">Todavía no agregaste productos. ↑</td></tr>';
+    document.getElementById('trk-total').textContent = '0';
+    document.getElementById('trk-ventas').textContent = '0';
+    document.getElementById('trk-usd').textContent = '$0';
+    document.getElementById('trk-top').textContent = '—';
+    return;
+  }
+  const statusMap = {active:'<span class="status-pill status-active">Activo</span>', test:'<span class="status-pill status-test">Testeando</span>', paused:'<span class="status-pill status-paused">Pausado</span>'};
+  tbody.innerHTML = products.map(p => `
+    <tr>
+      <td style="font-weight:600;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p.nombre}</td>
+      <td><span style="font-size:12px;color:var(--dim)">${p.nicho}</span></td>
+      <td><span style="font-size:12px;color:var(--dim)">${p.tipo}</span></td>
+      <td><strong>${p.ventas}</strong></td>
+      <td style="color:var(--g);font-family:'Space Mono',monospace;font-size:13px">$${(p.ventas * p.ganancia).toFixed(0)}</td>
+      <td>${statusMap[p.estado]||''}</td>
+      <td><button class="del-btn" onclick="deleteProduct(${p.id})">🗑</button></td>
+    </tr>`).join('');
+  const totalVentas = products.reduce((a,p)=>a+p.ventas,0);
+  const totalUSD = products.reduce((a,p)=>a+(p.ventas*p.ganancia),0);
+  const topP = products.sort((a,b)=>b.ventas-a.ventas)[0];
+  document.getElementById('trk-total').textContent = products.length;
+  document.getElementById('trk-ventas').textContent = totalVentas;
+  document.getElementById('trk-usd').textContent = '$' + totalUSD.toFixed(0);
+  document.getElementById('trk-top').textContent = topP?.ventas > 0 ? (topP.nombre.length > 12 ? topP.nombre.substring(0,12)+'…' : topP.nombre) : '—';
+}
+
+// ── CALCULADORA ──
+function calcular() {
+  const vis = parseFloat(document.getElementById('cVis').value)||0;
+  const conv = parseFloat(document.getElementById('cConv').value)||0;
+  const gan = parseFloat(document.getElementById('cGan').value)||0;
+  const ventas = Math.round(vis*(conv/100));
+  const usd = ventas*gan;
+  const ars = usd*1200;
+  document.getElementById('rVentas').textContent = ventas;
+  document.getElementById('rUSD').textContent = '$'+usd.toLocaleString();
+  document.getElementById('rARS').textContent = '$'+Math.round(ars/1000)+'K';
+}
+
+// ── CHECKLIST ──
+function chkToggle(el) {
+  el.classList.toggle('done');
+  updateChkCount();
+}
+function updateChkCount() {
+  const all = document.querySelectorAll('#page-checklist .step').length;
+  const done = document.querySelectorAll('#page-checklist .step.done').length;
+  document.getElementById('chkDone').textContent = done;
+  document.getElementById('chkTotal').textContent = all;
+  const pct = all ? Math.round((done/all)*100) : 0;
+  document.getElementById('xpFill').style.width = pct+'%';
+  document.getElementById('xpPct').textContent = pct+'%';
+}
+
+// ── DATE DEFAULT ──
+document.getElementById('calFecha').valueAsDate = new Date();
+
+// ── INIT ──
+renderTracker();
+updateChkCount();
+// ── M1: ARTE ──
+const PROMPT_LIBRARY = [
+  {label:'Grabado Victoriano — Calavera Floral', prompt:`A human skull adorned with intricate botanical flowers, Victorian engraving style, woodcut illustration, cross-hatching technique, black ink on aged paper, highly detailed, ornate borders, no text, t-shirt design, centered composition --ar 1:1 --style raw --v 6`},
+  {label:'Folk Horror — Figura en el Bosque', prompt:`A tall shadowy figure standing in a misty forest at night, folk horror aesthetic, hand-drawn illustration, pagan symbols on trees, rural darkness, unsettling atmosphere, black and white, woodblock print style, no faces, t-shirt design --ar 1:1 --style raw`},
+  {label:'Surrealismo — Ojo en el Abismo', prompt:`A giant eye floating in a void surrounded by melting clocks and impossible staircases, dark surrealism, Salvador Dali inspired but completely original, oil painting style, deep blacks and violets, dreamlike horror, no text, poster art --ar 2:3`},
+  {label:'Dark Academia — Biblioteca Maldita', prompt:`An ancient library with impossibly tall shelves, candles floating mid-air, shadowy figures reading, occult symbols on book spines, dark academia aesthetic, detailed pen and ink illustration, gothic arches, no text, poster design --ar 2:3`},
+  {label:'Cryptid — Criatura del Lago', prompt:`A mysterious aquatic creature silhouette beneath dark water, only its shadow visible from above, cryptid art style, grainy found-footage aesthetic, Pacific Northwest mood, dark and atmospheric, minimal details, t-shirt design, black on black --ar 1:1`},
+  {label:'Terror Latino — La Llorona', prompt:`The ghost of a weeping woman in a white dress standing by a river at night, Latin American folk horror, illustration style, ethereal and terrifying, moon reflection on water, no text, original artistic interpretation, dark and atmospheric --ar 1:1`},
+];
+
+function renderPromptLibrary() {
+  const el = document.getElementById('promptLibrary');
+  if (!el) return;
+  el.innerHTML = PROMPT_LIBRARY.map((p,i) => `
+    <div style="background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:14px;display:flex;align-items:flex-start;gap:12px">
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:13px;margin-bottom:6px;color:var(--p)">${p.label}</div>
+        <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);line-height:1.5;word-break:break-all">${p.prompt}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" style="flex-shrink:0" onclick="copyText(PROMPT_LIBRARY[${i}].prompt, this)">Copiar</button>
+    </div>`).join('');
+}
+
+async function genPromptArte() {
+  const estilo = document.getElementById('arteEstilo').value;
+  const sujeto = document.getElementById('arteSujeto').value || 'skull with dark flowers';
+  const producto = document.getElementById('arteProducto').value;
+  const color = document.getElementById('arteColor').value;
+  const evitar = document.getElementById('arteEvitar').value;
+  if(!setLoading('arteOutput')) return;
+  try {
+    const text = await callAI(
+      `Generá prompts profesionales de arte IA para diseños de Print on Demand.\n\nEstilo: ${estilo}\nSujeto: ${sujeto}\nProducto destino: ${producto}\nPaleta de color: ${color}\nElementos a evitar: ${evitar}\n\nGenerá:\n1. PROMPT MIDJOURNEY completo (en inglés, con parámetros --ar, --style, --v 6)\n2. PROMPT DALL-E 3 completo (en inglés, descripción detallada)\n3. VARIACIONES SUGERIDAS (3 ideas alternativas basadas en el mismo concepto)\n4. TIPS para este estilo específico\n\nLos diseños deben ser 100% originales, sin referencias a obras o personajes con copyright.`,
+      'Respondé con los prompts en inglés y las explicaciones en español.'
+    );
+    document.getElementById('arteOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#arteOutput .ai-result').innerText,this)">📋 Copiar todo</button>`;
+  } catch(e) {
+    document.getElementById('arteOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── M2: TENDENCIAS ──
+async function genTendencias() {
+  const nicho = document.getElementById('tendNicho').value || 'analog horror';
+  const enfoque = document.getElementById('tendEnfoque').value;
+  if(!setLoading('tendenciasOutput')) return;
+  try {
+    const text = await callAI(
+      `Analizá el sub-nicho "${nicho}" en el contexto de Print on Demand en Etsy.\nEnfoque: ${enfoque}\n\nIncluí:\n1. POTENCIAL en Etsy: volumen de búsquedas estimado, nivel de competencia, tendencia (subiendo/bajando)\n2. OVERLAP con audiencia de terror hispanohablante de 230K seguidores (30-45 años)\n3. PRODUCTOS específicos recomendados para este nicho (top 5 con precio sugerido)\n4. KEYWORDS de Etsy para usar en listings\n5. IDEAS de diseño originales sin copyright (3-5 conceptos concretos)\n6. VEREDICTO: ¿Vale la pena? ¿Cuándo atacarlo?`
+    );
+    document.getElementById('tendenciasOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#tendenciasOutput .ai-result').innerText,this)">📋 Copiar análisis</button>`;
+  } catch(e) {
+    document.getElementById('tendenciasOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── M3: STORYTELLING ──
+async function genStorytelling() {
+  const producto = document.getElementById('storyProducto').value || 'remera de terror';
+  const tipo = document.getElementById('storyTipo').value;
+  const plataforma = document.getElementById('storyPlataforma').value;
+  const intensidad = document.getElementById('storyIntensidad').value;
+  if(!setLoading('storytellingOutput')) return;
+  try {
+    const text = await callAI(
+      `Creá un post de storytelling para promocionar "${producto}" en ${plataforma}.\nTipo de narrativa: ${tipo}\nIntensidad: ${intensidad}\n\nReglas importantes:\n- El producto debe aparecer de forma NATURAL al final, no como publicidad\n- La historia debe ser el foco principal, el producto es secundario\n- El CTA (call to action) va al final como P.D. o posdata, nunca integrado\n- Mantener la voz auténtica de una página de terror con 230K fans\n- En español rioplatense\n\nFormato: el post completo listo para publicar con emojis si aplica y hashtags al final.`
+    );
+    document.getElementById('storytellingOutput').innerHTML = `<div class="ai-result">${text.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>')}</div>
+    <button class="copy-btn" style="margin-top:10px" onclick="copyText(document.querySelector('#storytellingOutput .ai-result').innerText,this)">📋 Copiar post</button>`;
+  } catch(e) {
+    document.getElementById('storytellingOutput').innerHTML = '<div style="color:var(--r)">Error. Intentá de nuevo.</div>';
+  }
+}
+
+// ── M4: MÁRGENES ──
+function calcMargenes() {
+  const costo = parseFloat(document.getElementById('mrgProducto').value) || 11.50;
+  const precio = parseFloat(document.getElementById('mrgPrecio').value) || 26;
+  const envio = parseFloat(document.getElementById('mrgEnvio').value) || 4.99;
+  const ads = parseFloat(document.getElementById('mrgAds').value) || 0;
+  const totalCliente = precio + envio;
+  const etsyTransaction = totalCliente * 0.065;
+  const etsyPayment = totalCliente * 0.03 + 0.25;
+  const etsyListing = 0.20 / 4; // amortized over 4 months
+  const totalFees = etsyTransaction + etsyPayment + etsyListing + ads;
+  const gananciaUSD = precio - costo - totalFees;
+  const pct = ((gananciaUSD / precio) * 100).toFixed(1);
+  const ars = gananciaUSD * 1200;
+  const el = document.getElementById('mrgResult');
+  const row = (label, val, color='var(--dim)', bold=false) =>
+    `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px">
+      <span style="color:${color};${bold?'font-weight:700':''};">${label}</span>
+      <span style="font-family:'Space Mono',monospace;color:${color};${bold?'font-weight:700':''}">${val}</span>
+    </div>`;
+  el.innerHTML = `
+    ${row('Precio de venta', '$'+precio.toFixed(2)+' USD')}
+    ${row('Costo Printful', '-$'+costo.toFixed(2)+' USD', 'var(--r)')}
+    ${row('Envío cobrado al cliente', '+$'+envio.toFixed(2)+' USD', 'var(--g)')}
+    ${row('Etsy transaction fee (6.5%)', '-$'+etsyTransaction.toFixed(2)+' USD', 'var(--o)')}
+    ${row('Etsy payment processing (3%+$0.25)', '-$'+etsyPayment.toFixed(2)+' USD', 'var(--o)')}
+    ${row('Listing fee amortizado', '-$'+etsyListing.toFixed(2)+' USD', 'var(--muted)')}
+    ${ads > 0 ? row('Pauta paga asignada', '-$'+ads.toFixed(2)+' USD', 'var(--o)') : ''}
+    <div style="display:flex;justify-content:space-between;padding:12px 0;margin-top:4px">
+      <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:1px;color:${gananciaUSD>0?'var(--g)':'var(--r)'}">${gananciaUSD>0?'GANANCIA NETA':'PÉRDIDA'}</span>
+      <div style="text-align:right">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:${gananciaUSD>0?'var(--g)':'var(--r)'}">$${gananciaUSD.toFixed(2)} USD</div>
+        <div style="font-size:12px;color:var(--muted)">${pct}% margen · ~$${Math.round(ars).toLocaleString()} ARS</div>
+      </div>
+    </div>`;
+}
+
+function calcSimulador() {
+  const ventas = parseInt(document.getElementById('simVentas').value) || 0;
+  const gan = parseFloat(document.getElementById('simGanancia').value) || 0;
+  const ads = parseFloat(document.getElementById('simAds').value) || 0;
+  const tc = parseFloat(document.getElementById('simTC').value) || 1200;
+  const bruto = ventas * gan;
+  const neto = bruto - ads;
+  const payoneerFee = neto * 0.02 + 1.50;
+  const final = neto - payoneerFee;
+  const pesos = final * tc;
+  const el = document.getElementById('simResult');
+  el.innerHTML = `<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+    <div style="text-align:center"><div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">GANANCIA BRUTA</div><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--y)">$${bruto.toFixed(0)}</div><div style="font-size:11px;color:var(--muted)">USD antes de fees</div></div>
+    <div style="text-align:center"><div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">NETO EN MANO</div><div style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--g)">$${final.toFixed(0)}</div><div style="font-size:11px;color:var(--muted)">USD después de todo</div></div>
+    <div style="text-align:center;grid-column:1/-1"><div style="font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px">EN PESOS ARGENTINOS 🇦🇷</div><div style="font-family:'Bebas Neue',sans-serif;font-size:44px;color:var(--g)">${Math.round(pesos/1000)}K</div><div style="font-size:12px;color:var(--muted)">a $${tc} USD/ARS · ${ventas} ventas/mes</div></div>
+  </div>`;
+}
+
+calcular();
+
+// ── DATE DEFAULT ──
+document.getElementById('calFecha').valueAsDate = new Date();
+
+// ── MODULE INITS ──
+renderTracker();
+updateChkCount();
+calcMargenes();
+calcSimulador();
+setTimeout(renderPromptLibrary, 100);
+</script>
+</body>
+</html>
